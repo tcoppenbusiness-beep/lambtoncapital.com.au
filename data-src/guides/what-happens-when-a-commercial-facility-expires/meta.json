@@ -1,0 +1,74 @@
+{
+  "title": "What happens when a commercial facility expires?",
+  "description": "What the lender does at expiry, a worked example of renewal costs in dollars, what you can do yourself, and when to get help, for Australia.",
+  "seo_title": "When a commercial loan expires: what to do | Lambton Capital",
+  "published": "2026-12-02",
+  "updated": "2026-12-02",
+  "updated_human": "2 December 2026",
+  "keywords": [
+    "commercial loan facility expiry",
+    "loan renewal",
+    "refinance",
+    "LVR",
+    "bank bill rollover",
+    "Australia"
+  ],
+  "related_from": [
+    "refinance-facility-expiry.html",
+    "commercial-refinance.html",
+    "business-loan-refinance.html"
+  ],
+  "faq": [
+    {
+      "q": "Does my commercial loan roll over automatically when the facility expires?",
+      "a": "Not in a way you can count on. At expiry the lender's commitment ends and the balance is due unless it's renewed, extended or refinanced. Check your facility letter for what yours says."
+    },
+    {
+      "q": "When should I start planning for expiry?",
+      "a": "About nine months out. Gather financials then, get a market read at six months, and lodge and compare at three. A typical refinance takes 2 to 8 weeks to settle."
+    },
+    {
+      "q": "Is a bank bill rollover the same as my facility expiring?",
+      "a": "No. On a bank bill business loan, rollover usually means the rate reset period, such as 30 to 180 days at Westpac. The facility has its own expiry date."
+    },
+    {
+      "q": "What if the property is revalued lower at renewal?",
+      "a": "The same loan sits at a higher LVR. In our example, a $1,500,000 loan on a property revalued from $2,400,000 to $2,200,000 goes from 62.5% to 68.2% LVR. A 65% cap then leaves $70,000 to find."
+    }
+  ],
+  "card_image": {
+    "base": "expiry-estate",
+    "variants": [
+      800
+    ],
+    "width": 2000,
+    "height": 1333,
+    "alt": "Commercial estate with a facility up for renewal"
+  },
+  "photo_sections": [
+    {
+      "id": "renewal-assessment",
+      "image": "business-owner-warehouse-office",
+      "width": 1400,
+      "height": 787,
+      "alt": "Business owner in a warehouse office reviewing paperwork"
+    },
+    {
+      "id": "get-help",
+      "image": "curved-glass-office-building",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Curved glass office building"
+    }
+  ],
+  "hero_image": {
+    "base": "bg/warehouse-street-frontage",
+    "variants": [
+      800,
+      1600
+    ],
+    "width": 1600,
+    "height": 1066,
+    "alt": "Warehouse street frontage with a gated yard"
+  }
+}
