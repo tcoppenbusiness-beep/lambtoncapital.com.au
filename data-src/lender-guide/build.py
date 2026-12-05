@@ -215,7 +215,7 @@ def build_page(rows, updated):
       <h2 class="h2" id="how-to-read">How do you read this table?</h2>
       <p class="answer-first">Each row shows only what the lender states on its own website, so gaps are common and are not a sign a lender cannot do something.</p>
       <ul class="scan-list">
-        <li><strong>Not published.</strong> The lender does not state it publicly. "Not checked (site unreachable)" means we could not load its site.</li>
+        <li><strong>Not published.</strong> The lender does not state it publicly.</li>
         <li><strong>LVR.</strong> Loan-to-value ratio: the loan as a percentage of the property's value. Max LVR is the highest figure the lender states.</li>
         <li><strong>Low doc.</strong> Lending assessed on less than full financial statements. Lease doc loans use the property's lease income to support the loan.</li>
         <li><strong>ADI.</strong> Authorised deposit-taking institution, a bank, building society or credit union on the APRA register.</li>
