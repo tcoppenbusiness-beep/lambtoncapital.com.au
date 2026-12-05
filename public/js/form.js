@@ -1121,11 +1121,16 @@
   });
 })();
 
-// Finance types dropdown: click/keyboard toggle (hover handled in CSS)
+// Nav dropdowns (Finance types, Resources): click/keyboard toggle (hover handled in CSS)
 (function(){
-  var dd = document.querySelector(".nav-dd"); if (!dd) return;
-  var btn = dd.querySelector(".nav-dd-btn");
-  btn.addEventListener("click", function(){ var o = dd.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false"); });
-  document.addEventListener("click", function(e){ if (!dd.contains(e.target)) { dd.classList.remove("open"); btn.setAttribute("aria-expanded","false"); } });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") { dd.classList.remove("open"); btn.setAttribute("aria-expanded","false"); } });
+  var dds = document.querySelectorAll(".nav-dd"); if (!dds.length) return;
+  Array.prototype.forEach.call(dds, function(dd){
+    var btn = dd.querySelector(".nav-dd-btn");
+    btn.addEventListener("click", function(){
+      var o = dd.classList.toggle("open"); btn.setAttribute("aria-expanded", o ? "true" : "false");
+      Array.prototype.forEach.call(dds, function(other){ if (other !== dd) { other.classList.remove("open"); other.querySelector(".nav-dd-btn").setAttribute("aria-expanded","false"); } });
+    });
+    document.addEventListener("click", function(e){ if (!dd.contains(e.target)) { dd.classList.remove("open"); btn.setAttribute("aria-expanded","false"); } });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") { dd.classList.remove("open"); btn.setAttribute("aria-expanded","false"); } });
+  });
 })();

@@ -719,3 +719,8 @@ img, video, svg{ max-width:100%; }
   main section.section-photo .section-photo-inner{ max-width:860px; margin-left:auto; margin-right:auto; }
   main section > .wrap:is(.stack, .stack-lg) .max-820{ max-width:none; }
 }
+
+/* Resources dropdown: single narrow column anchored under its own button */
+.site-nav .nav-dd.nav-dd-sm{ position:relative; }
+.nav-dd-sm .nav-dd-menu{ left:0 !important; min-width:240px; padding:8px 0; }
+@media (min-width:1024px) and (max-width:1199px){ .nav-dd-sm .nav-dd-menu{ left:0 !important; } }
