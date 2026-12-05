@@ -1,0 +1,1127 @@
+[
+ {
+  "lender": "Commonwealth Bank (CommBank)",
+  "legal_or_group": "Commonwealth Bank of Australia",
+  "tier": "Big four bank",
+  "adi": "Yes",
+  "products": [
+   "Commercial property",
+   "Business term loans",
+   "Overdraft / line of credit"
+  ],
+  "loan_size": "BetterBusiness Loan from $10k; Market rate loan from $500k; Lease Doc up to $5m; ABCD Commercial $50k to under $1.5m (brokers); overdraft from $2k",
+  "max_lvr": "65% (Lease Doc, tenanted commercial property)",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Lease Doc loan uses lease income for serviceability. ABCD Commercial is a broker-only product.",
+  "source_urls": [
+   "https://www.commbank.com.au/business/brokers-secure/commercial-lending.html",
+   "https://www.commbank.com.au/business/loans-and-finance/lease-doc-loan.html",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Westpac",
+  "legal_or_group": "Westpac Banking Corporation",
+  "tier": "Big four bank",
+  "adi": "Yes",
+  "products": [
+   "Commercial property",
+   "Business term loans",
+   "Overdraft / line of credit",
+   "Invoice / debtor finance",
+   "Trade finance",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "Business Loan from $10k; Bank Bill Business Loan from $250k; Lease Doc up to $3m and above $3m; invoice finance limits from $500k",
+  "max_lvr": "70% (Lease Doc up to $3m); 65% (above $3m)",
+  "low_doc": "Yes",
+  "states": "Australia-wide",
+  "notes": "Invoice finance requires $2.5m minimum annual turnover. Lease Doc covers commercial property and residential complexes for non-trading entities.",
+  "source_urls": [
+   "https://introducers.westpac.com.au/products/commercial-loans",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "NAB",
+  "legal_or_group": "National Australia Bank",
+  "tier": "Big four bank",
+  "adi": "Yes",
+  "products": [
+   "Commercial property",
+   "Business term loans",
+   "Overdraft / line of credit",
+   "Invoice / debtor finance",
+   "Trade finance"
+  ],
+  "loan_size": "Business Options Loan from $20k; Business Market Loan from $250k; no maximums stated; QuickBiz unsecured overdraft up to $50k",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Commercial loans can fund property purchase and equipment. Trade and invoice finance listed without detail.",
+  "source_urls": [
+   "https://nab.com.au/business/loans-and-finance/commercial-loans",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "ANZ",
+  "legal_or_group": "ANZ Group",
+  "tier": "Big four bank",
+  "adi": "Yes",
+  "products": [
+   "Business term loans",
+   "Overdraft / line of credit",
+   "Asset and equipment finance"
+  ],
+  "loan_size": "Secured business loan from $10k, terms up to 30 years; unsecured GoBiz $10k to $200k; overdraft from $2k",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Rapid refinance for total ANZ business borrowings under $1.5m.",
+  "source_urls": [
+   "https://www.anz.com.au/business/loans-finance/",
+   "https://www.anz.com.au/business/borrow/buy-property/",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Macquarie Bank",
+  "legal_or_group": "Macquarie Group",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [
+   "Commercial property",
+   "Business term loans",
+   "Overdraft / line of credit"
+  ],
+  "loan_size": "No min or max stated; target sizes typically $1m and above by industry",
+  "max_lvr": "70% commercial property (80% residential security)",
+  "low_doc": "Not published",
+  "states": "Major cities and large regional centres across Australia",
+  "notes": "Fully Drawn Advance up to 5 years (extendable to 10 subject to credit criteria); CommOne up to 5 years.",
+  "source_urls": [
+   "https://www.macquarie.com.au/assets/bfs/documents/broker/commercial-broker/commercial-lending-guide.pdf",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Bank of Queensland (BOQ)",
+  "legal_or_group": "",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [
+   "Commercial property",
+   "Business term loans",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "Commercial Rate Loan from $500k, no max stated; Lease Doc up to $5m",
+  "max_lvr": "70% (Lease Doc, standard commercial property)",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Lease Doc reduces documentation using the property lease. Equity cash out up to 20% of security value. Commercial Rate Loan accepts residential, commercial and business-asset security.",
+  "source_urls": [
+   "https://www.boq.com.au/business/loan-and-finance/business-loans/commercial-rate-loans",
+   "https://boq.com.au/business/loan-and-finance/business-loans/lease-doc-business-loan",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Bendigo Bank",
+  "legal_or_group": "Bendigo and Adelaide Bank",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [
+   "Commercial property",
+   "Business term loans",
+   "Overdraft / line of credit"
+  ],
+  "loan_size": "Business Loan and Overdraft from $20k; Lease Doc Loan $200k to $3m; no maximums stated for others",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Lease Doc Loan ($200k to $3m) for commercial property investment.",
+  "source_urls": [
+   "https://www.bendigobank.com.au/globalassets/documents/business/merchantservices/commercial-broker-business-lending-product-matrix.pdf",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Suncorp Bank",
+  "legal_or_group": "ANZ Group (Norfina Limited, trading as Suncorp Bank)",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "ANZ acquired Suncorp Bank on 31 July 2024. Suncorp Bank page says it no longer accepts new business loan applications; ANZ offers business lending.",
+  "source_urls": [
+   "https://www.suncorpbank.com.au/business-banking/lending/commercial-loan.html",
+   "https://www.anz.com.au/newsroom/media/2024/july/anz-completes-acquisition-of-suncorp-bank",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "group": "banks"
+ },
+ {
+  "lender": "HSBC Australia",
+  "legal_or_group": "HSBC Group",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Corporate and institutional borrowers: asset-based lending against inventory and receivables, unitranche debt (mid-market corporates) and leverage finance.",
+  "source_urls": [
+   "https://www.business.hsbc.com.au/en-au/products-and-solutions/finance",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Bankwest",
+  "legal_or_group": "Part of CBA",
+  "tier": "Other bank",
+  "adi": "No",
+  "products": [],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Not on APRA ADI register as a separate ADI. Bankwest said on 17 Feb 2022 its business customers are moving to CommBank offerings.",
+  "source_urls": [
+   "https://www.bankwest.com.au/media/bankwest-focuses-future-on-retail-customers-nationwide",
+   "https://bankwest.com.au/business/loans-and-finance",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "group": "banks"
+ },
+ {
+  "lender": "AMP Bank",
+  "legal_or_group": "AMP",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [
+   "Business term loans"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Excluded: only a broker page found; product status not confirmed.",
+  "source_urls": [
+   "https://distributor.amp.com.au/business-finance-loan",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "group": "banks"
+ },
+ {
+  "lender": "Judo Bank",
+  "legal_or_group": "Judo Capital Holdings",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [
+   "Business term loans",
+   "Overdraft / line of credit",
+   "Asset and equipment finance"
+  ],
+  "loan_size": "Business lending products start at $250k; no maximum stated",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "VIC, NSW, QLD, WA, SA, TAS, ACT",
+  "notes": "SME focus. Lists business loan, line of credit, equipment loan and bank guarantee. Equipment loan takes a charge over the asset.",
+  "source_urls": [
+   "https://judo.bank/business-banking",
+   "https://judo.bank:443/about-judo",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "People First Bank (formerly Heritage and People's Choice)",
+  "legal_or_group": "Merged Heritage Bank and People's Choice",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [
+   "SMSF commercial property",
+   "Business term loans",
+   "Overdraft / line of credit",
+   "Asset and equipment finance"
+  ],
+  "loan_size": "Equipment loan $20k to $500k; line of credit $50k to $500k; fully drawn loan preferred min $20k, no max; SMSF loan preferred min $250k",
+  "max_lvr": "70% for SMSF commercial property",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Heritage and People's Choice now trades as People First Bank; some product pages still carry Heritage branding.",
+  "source_urls": [
+   "https://www.heritage.com.au/loans/business-loans",
+   "https://www.heritage.com.au/inbound/brochures/business_banking",
+   "https://pregolivecorp.heritage.com.au/about/news/2023/introducing-people-first-bank",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Beyond Bank Australia",
+  "legal_or_group": "",
+  "tier": "Other bank",
+  "adi": "Yes",
+  "products": [
+   "Commercial property"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Business Investment Loan accepts residential or commercial property as security.",
+  "source_urls": [
+   "https://www.beyondbank.com.au/business/lending/business-investment-loan/",
+   "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "banks"
+ },
+ {
+  "lender": "Thinktank",
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "SMSF commercial property",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "$100k to $8m (commercial and SMSF commercial)",
+  "max_lvr": "80% commercial and SMSF commercial",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Owner-occupied or investment; terms to 30 years, up to 5 years interest only. Doc options: Full, Mid, Quick, Lease Doc. Also residential loans.",
+  "source_urls": [
+   "https://thinktank.au/",
+   "https://thinktank.au/customers/",
+   "https://thinktank.au/about/"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Pepper Money",
+  "legal_or_group": "Pepper Money (Pepper Group)",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "SMSF commercial property",
+   "Asset and equipment finance",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "Up to $5m commercial property (Pepper's broker page states up to $3m)",
+  "max_lvr": "80% commercial property (Pepper's broker page states up to 75%)",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "SMSF business real property loans up to $5m at 80%. Asset finance needs 2 years' ABN.",
+  "source_urls": [
+   "https://peppermoney.com.au/commercial-lending/commercial-property-loan",
+   "https://peppermoney.com.au/commercial-lending",
+   "https://www.pepper.com.au/broker/commercial-loans"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Liberty Financial",
+  "legal_or_group": "Liberty Financial",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "SMSF commercial property",
+   "Business term loans",
+   "Overdraft / line of credit",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "Commercial property up to $10m (subject to LVR); SMSF commercial up to $4m; business loans up to $2m. No minimum published for business loans; $100k min commercial",
+  "max_lvr": "80% commercial property",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Short-term commercial loans also listed. Business loans include secured, low doc, unsecured and line of credit options.",
+  "source_urls": [
+   "https://liberty.com.au/commercial-loans",
+   "https://liberty.com.au/commercial-loans/low-rate-commercial-loans",
+   "https://liberty.com.au/business-loans"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "La Trobe Financial",
+  "legal_or_group": "La Trobe Financial",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "SMSF commercial property",
+   "Development and construction",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "Min $100k; up to $50m at 65% LVR, $25m at 70%, $3m at 75% (full doc commercial). Development up to $50m at 65%",
+  "max_lvr": "75% commercial full doc; 70% development",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Full Doc, Lite Doc, Lease Doc, SMSF, Development, Rural and Residual Stock commercial loans. Accepts broker and direct enquiries.",
+  "source_urls": [
+   "https://www.latrobefinancial.com.au/loans-commercial/",
+   "https://www.latrobefinancial.com.au/lending/full-doc-commercial-loan/",
+   "https://www.latrobefinancial.com.au/lending/commercial-development-loan/"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Bluestone",
+  "legal_or_group": "Bluestone Group",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "Up to $2m; no minimum published",
+  "max_lvr": "80% commercial property",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Commercial property types listed: warehouses, retail, offices, mixed-use premises. Low doc for self-employed via accountant letter, BAS or bank statements.",
+  "source_urls": [
+   "https://bluestone.com.au/products/commercial-property-loans/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Firstmac",
+  "legal_or_group": "Firstmac Limited",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "SMSF commercial property"
+  ],
+  "loan_size": "SMSF commercial: $100k to $3m (70% LVR product) or up to $2m (80% LVR product)",
+  "max_lvr": "80% SMSF commercial",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Commercial lending shown is SMSF commercial property only.",
+  "source_urls": [
+   "https://www.firstmac.com.au/media/pdf/brokers/SMSF-Commercial-Product-Sheet.pdf",
+   "https://www.firstmac.com.au/products/",
+   "https://www.firstmac.com.au/products/smsf-loan"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Resimac",
+  "legal_or_group": "Resimac Group",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans"
+  ],
+  "loan_size": "Secured business loans up to $5m (residential security); secured commercial loans up to $750k (commercial security). No minimum published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Terms of 6 to 36 months.",
+  "source_urls": [
+   "https://resimac.com.au/products/securedbusinessloans",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Prospa",
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans",
+   "Overdraft / line of credit"
+  ],
+  "loan_size": "$2k to $1m: loans $5k to $500k, Business Loan Plus $500k to $1m, line of credit $2k to $500k",
+  "max_lvr": "Up to 100% with property security (Business Loan Plus)",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Unsecured up to $150k, security over assets above that. Business Loan Plus needs property security, 3 years trading and $2m turnover.",
+  "source_urls": [
+   "https://prospa.com/prospa-loan",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Moula",
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans"
+  ],
+  "loan_size": "$10k to $500k (another Moula page states $5k to $250k)",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Unsecured SME loans up to 5 years. Needs 12 months in business and $10k+ monthly sales. Melbourne based.",
+  "source_urls": [
+   "https://moula.com.au/sme-loans",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Banjo Loans",
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans"
+  ],
+  "loan_size": "Flexi $20k to $2m; Express $20k to $750k",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published (national reach stated; Melbourne head office)",
+  "notes": "Needs 2+ years in business and $500k+ annual turnover; some security generally required. Property development generally not funded.",
+  "source_urls": [
+   "https://banjoloans.com/business-loans/flexi/",
+   "https://banjoloans.com/business-loans/express/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Lumi",
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans",
+   "Overdraft / line of credit"
+  ],
+  "loan_size": "Business loan and line of credit up to $1m; no minimum published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Business loans unsecured with personal guarantee. Line of credit limits to $300k mostly unsecured; higher may need property. Australian businesses only.",
+  "source_urls": [
+   "https://www.lumi.com.au/faq/products",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Shift",
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans",
+   "Overdraft / line of credit",
+   "Trade finance",
+   "Asset and equipment finance"
+  ],
+  "loan_size": "Overdraft, Equipment Line and Asset Finance up to $2m; Trade Account up to $500k. No minimum published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Term loan also listed. Based in North Sydney.",
+  "source_urls": [
+   "https://www.shift.com.au/businesses/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "OnDeck Australia",
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans"
+  ],
+  "loan_size": "Lightning Loans up to $225k; no minimum published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "NSW (Sydney and regional NSW pages)",
+  "notes": "Unsecured with a personal guarantee; needs 1+ year trading and $100k+ turnover.",
+  "source_urls": [
+   "https://www.ondeck.com.au/business-loans/new-south-wales/sydney/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "nonbank"
+ },
+ {
+  "lender": "Qualitas",
+  "legal_or_group": "Qualitas Limited (ASX-listed)",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Development and construction"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Construction, land and investment loans secured by real property. Subsidiary Arch Finance lends to smaller borrowers on established commercial property.",
+  "source_urls": [
+   "https://www.qualitas.com.au/?p=1629",
+   "https://investors.qualitas.com.au/FormBuilder/_Resource/_module/ZWltre0ApE-RwsmXjYSuIw/docs/Qualitas_AR25.pdf",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "MaxCap Group",
+  "legal_or_group": "MaxCap Group (real estate fund manager)",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Excluded: pages read are investor-facing with no borrower loan products.",
+  "source_urls": [
+   "https://maxcapgroup.com.au/borrowers/",
+   "https://maxcapgroup.com.au/strategies/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Metrics Credit Partners",
+  "legal_or_group": "Metrics Credit Partners (real estate lending)",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Development and construction"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Property finance for residential development and industrial, commercial and retail property. Corporate borrowers are asked to get in touch.",
+  "source_urls": [
+   "https://www.metrics.com.au/borrowing-solutions",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Trilogy Funds",
+  "legal_or_group": "Trilogy Funds",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Development and construction",
+   "Commercial property"
+  ],
+  "loan_size": "$3m to $50m (Trilogy pages state $5m to $50m and $3m to $40m)",
+  "max_lvr": "65% of gross realisation value",
+  "low_doc": "Not published",
+  "states": "Australia-wide (stated)",
+  "notes": "States it is not a licensed credit provider and its loans are not regulated under the National Credit Code.",
+  "source_urls": [
+   "https://trilogyfunds.com.au/financing/",
+   "https://trilogyfunds.com.au/blog/financial-literacy/step-by-step-guide-to-commercial-development-loans/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Zagga",
+  "legal_or_group": "Zagga",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Development and construction",
+   "Bridging"
+  ],
+  "loan_size": "Generally $5m minimum; no maximum stated",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Capital cities and regional areas within 100km; no NT or WA exposure",
+  "notes": "Land bank, site acquisition, construction, residual stock and refinance loans; terms typically 1 to 2 years. Site says information is for advisers and wholesale clients.",
+  "source_urls": [
+   "https://www.zagga.com.au/borrow-faqs/",
+   "https://www.zagga.com.au/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Msquared Capital",
+  "legal_or_group": "Msquared Capital",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Bridging",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "$500k to $50m first mortgage; second mortgage from $500k (website states up to $2m; 2025 broker guide up to $10m)",
+  "max_lvr": "75% (70% industrial)",
+  "low_doc": "Yes",
+  "states": "Metro eastern seaboard; origination teams in NSW, VIC, QLD",
+  "notes": "Short-term first and second mortgages; construction and development sites not accepted as security. Terms 3 to 36 months depending on property type.",
+  "source_urls": [
+   "https://www.msquaredcapital.com.au/borrowers/",
+   "https://www.msquaredcapital.com.au/wp-content/uploads/2025/05/Msquared-Capital-Broker-Lending-Guide-1H-2025.pdf",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "HMC Private Credit (formerly Payton Capital)",
+  "legal_or_group": "HMC Capital (acquired July 2024; renamed HMC Private Credit from 1 July 2025)",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Offices in VIC, NSW, QLD, WA; lending states not stated",
+  "notes": "Commercial real estate private debt lender; offices VIC, NSW, QLD, WA. HMC pages describe real estate credit and corporate and asset-based finance; no borrower products, sizes or LVR published.",
+  "source_urls": [
+   "https://www.hmccapital.com.au/insights/introducing-hmc-private-credit/",
+   "https://www.hmccapital.com.au/investment-strategies/private-credit/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Pallas Capital",
+  "legal_or_group": "Pallas Capital",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Development and construction"
+  ],
+  "loan_size": "$1m to $35m most products; construction $5m to $25m; facilities up to $50m",
+  "max_lvr": "75% (70% construction)",
+  "low_doc": "Not published",
+  "states": "Preferred metro and growth areas; recent loans QLD, VIC, NSW",
+  "notes": "Investment, residual stock, pre-development, land and construction loans. Site says products only for wholesale clients; targets accredited brokers.",
+  "source_urls": [
+   "https://www.pallascapital.com.au/lending-opportunities/",
+   "https://www.pallascapital.com.au/borrowers/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Balmain",
+  "legal_or_group": "Balmain Group",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Development and construction",
+   "Overdraft / line of credit",
+   "Asset and equipment finance"
+  ],
+  "loan_size": "$500k to over $100m (as stated); corporate facilities $5m to $100m",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published (offices in NSW, ACT, VIC and QLD)",
+  "notes": "Investment, site acquisition, construction, residual stock, mezzanine and asset-based loans. Welcomes introductions from other industry participants.",
+  "source_urls": [
+   "https://www.balmain.com.au/invest",
+   "https://www.balmain.com.au/borrow",
+   "https://www.balmain.com.au/assetbasedloan"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Merricks Capital",
+  "legal_or_group": "Merricks Capital",
+  "tier": "Private credit / real estate debt fund",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Development and construction"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Australia and New Zealand",
+  "notes": "Senior secured loans in commercial real estate, agriculture and infrastructure; examples include construction and residual stock facilities in Australia and New Zealand.",
+  "source_urls": [
+   "https://www.merrickscapital.com/",
+   "https://www.merrickscapital.com/borrowers/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Assetline Capital",
+  "legal_or_group": "Assetline (page operated by Assetline Broker Partnerships)",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "SMSF commercial property",
+   "Development and construction",
+   "Bridging",
+   "Low doc / alt doc"
+  ],
+  "loan_size": "Commercial bridging $250k to $3m; construction $5m to $40m; development $5m to $40m",
+  "max_lvr": "75% prime and SMSF bridging; 60% to 65% near prime and specialist bridging; 65% of net realisable value for construction; 70% alt doc construction and development exit",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Alt doc options on most products, including construction alt doc $1m to $5m at 70%.",
+  "source_urls": [
+   "https://assetline.com.au/zh-cn/products/bridging-loans",
+   "https://assetline.com.au/zh-cn/products/construction-development",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "lender": "Millbrook Group",
+  "legal_or_group": "Millbrook Group",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Commercial property",
+   "Bridging",
+   "Development and construction"
+  ],
+  "loan_size": "Up to $15m; no minimum stated",
+  "max_lvr": "75% (70% SME investment and bridging; 65% construction)",
+  "low_doc": "Not published",
+  "states": "Not published (application form lists VIC, NSW, QLD, WA, SA, TAS)",
+  "notes": "SME investment, bridging, residual stock, construction, land and second mortgage loans. Direct enquiries and accredited brokers.",
+  "source_urls": [
+   "https://millbrookgroup.com.au/borrow/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "group": "privatecredit"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [
+   "Invoice / debtor finance",
+   "Trade finance",
+   "Asset and equipment finance",
+   "Business term loans"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Invoice, trade and asset finance. Acquired Bibby Financial Services (2015) and Business Fuel (2022).",
+  "source_urls": [
+   "https://www.scotpac.com.au/business-lending",
+   "https://www.scotpac.com.au/about-us/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "lender": "Scottish Pacific (ScotPac)",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "Octet Finance",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [
+   "Invoice / debtor finance",
+   "Trade finance",
+   "Business term loans"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Has a referral and broker partner program. Says it acquired Bank of Queensland's Debtor Finance and Business Finance portfolios. Offices in Sydney, Melbourne, Perth, Brisbane and Shanghai.",
+  "source_urls": [
+   "https://www.octet.com/about-us",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "lender": "Octet",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [
+   "Invoice / debtor finance",
+   "Trade finance",
+   "Asset and equipment finance",
+   "Overdraft / line of credit"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Offices cover NSW/ACT, VIC/SA/TAS, QLD/NT/WA; described as Australia-wide",
+  "notes": "Trade finance only alongside an invoice finance facility; needs 3+ years trading and an ABN. Also lists payroll finance.",
+  "source_urls": [
+   "https://www.earlypay.com.au/what-we-do/small-business-lending/",
+   "https://www.earlypay.com.au/what-we-do/trade-finance/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "lender": "Earlypay",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [
+   "Asset and equipment finance"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Described as a national network; states not listed",
+  "notes": "Commercial asset finance for vehicles, trucks, agricultural equipment and machinery. Mainly through brokers.",
+  "source_urls": [
+   "https://metrofin.com.au/commercial-finance/",
+   "https://metrofin.com.au/business/",
+   "https://metrofin.com.au/news/metro-completes-a67-million-equity-raise-to-turbocharge-growth-ambitions/"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "lender": "Metro Finance",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [
+   "Asset and equipment finance"
+  ],
+  "loan_size": "Not published",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Business vehicle loans (chattel mortgages) for ABN holders. Terms 12 months to 7 years.",
+  "source_urls": [
+   "https://www.angleauto.com.au/business-vehicle-loans/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "lender": "Angle Finance",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [
+   "Asset and equipment finance"
+  ],
+  "loan_size": "Commercial auto: up to $250k trucks, $150k cars (no minimum stated); commercial Tesla loans up to $100k",
+  "max_lvr": "Not published",
+  "low_doc": "Yes",
+  "states": "Not published",
+  "notes": "Commercial asset finance through accredited brokers; vehicles up to 12-tonne trucks, utes and vans.",
+  "source_urls": [
+   "https://www.plenti.com.au/brokers/consumer-finance",
+   "https://www.plenti.com.au/ev-tesla/commercial-loans",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "lender": "Plenti",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [],
+  "loan_size": "Not checked (site unreachable)",
+  "max_lvr": "Not checked (site unreachable)",
+  "low_doc": "Not checked (site unreachable)",
+  "states": "Not checked (site unreachable)",
+  "notes": "No lender website found in search; business lending not confirmed from a primary source. Excluded pending verification.",
+  "source_urls": [
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "lender": "Westlawn Finance",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "Part of Grenke group (Germany)",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [],
+  "loan_size": "Not checked (site unreachable)",
+  "max_lvr": "Not checked (site unreachable)",
+  "low_doc": "Not checked (site unreachable)",
+  "states": "Not checked (site unreachable)",
+  "notes": "grenke.com.au could not be fetched (not returned by search); group site gives no Australian product detail. Excluded pending verification.",
+  "source_urls": [
+   "https://grenke.com/business-areas",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "lender": "Grenke Australia",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [
+   "Business term loans"
+  ],
+  "loan_size": "Up to $2,000,000+",
+  "max_lvr": "Not published",
+  "low_doc": "Not published",
+  "states": "Not published",
+  "notes": "Unsecured and secured business loans. Capify trademark licensed to Ausvance Capital II Pty Limited.",
+  "source_urls": [
+   "https://www.capify.com.au",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": true,
+  "lender": "Capify",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Non-bank lender",
+  "adi": "No",
+  "products": [],
+  "loan_size": "Not checked (site unreachable)",
+  "max_lvr": "Not checked (site unreachable)",
+  "low_doc": "Not checked (site unreachable)",
+  "states": "Not checked (site unreachable)",
+  "notes": "Excluded: ASIC Federal Court finding of unlicensed credit activity (ASIC 25-060MR)",
+  "source_urls": [
+   "https://asic.gov.au/about-asic/news-centre/find-a-media-release/2025-releases/25-060mr-federal-court-finds-green-county-and-max-funding-engaged-in-unlicensed-lending-practices/",
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "lender": "Max Funding",
+  "group": "specialist"
+ },
+ {
+  "legal_or_group": "",
+  "tier": "Specialist (invoice, trade or asset)",
+  "adi": "No",
+  "products": [],
+  "loan_size": "Not checked (site unreachable)",
+  "max_lvr": "Not checked (site unreachable)",
+  "low_doc": "Not checked (site unreachable)",
+  "states": "Not checked (site unreachable)",
+  "notes": "Own site not returned by search; only trade press and directories seen, which cannot be value sources. Excluded pending verification.",
+  "source_urls": [
+   "https://www.apra.gov.au/registers/list-registered-authorised-deposit-taking-institutions"
+  ],
+  "checked": "2026-12-05",
+  "include": false,
+  "lender": "Selfco",
+  "group": "specialist"
+ }
+]
