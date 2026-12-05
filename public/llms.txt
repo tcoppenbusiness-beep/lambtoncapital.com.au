@@ -50,7 +50,11 @@
 
 ## Data
 - [Australian commercial lending conditions (quarterly)](https://lambtoncapital.com.au/commercial-lending-conditions): business lending rates by business size, credit growth, bank commercial property exposures, from RBA and APRA data; CSV at https://lambtoncapital.com.au/data/commercial-lending-conditions.csv; free to cite under CC BY 4.0
-- [Commercial lenders in Australia: who lends what](https://lambtoncapital.com.au/commercial-lenders): 41 banks, non-bank lenders, private credit funds and specialist lenders with the loan sizes, LVRs and products each publishes, dated and sourced; CSV at https://lambtoncapital.com.au/data/commercial-lenders.csv; free to cite under CC BY 4.0
+- [Commercial lenders in Australia: who lends what](https://lambtoncapital.com.au/commercial-lenders): 41 banks, non-bank lenders, private credit funds and specialist lenders by type, with the loan sizes, LVRs and products each publishes, dated and sourced; CSV at https://lambtoncapital.com.au/data/commercial-lenders.csv; free to cite under CC BY 4.0
+- [Banks that make commercial loans](https://lambtoncapital.com.au/commercial-lenders/banks): Banks that publish commercial and business loan terms in Australia, with loan sizes, LVRs and sources.
+- [Non-bank commercial lenders](https://lambtoncapital.com.au/commercial-lenders/non-bank-lenders): Non-bank commercial lenders in Australia, with published loan sizes, LVRs and low doc terms.
+- [Private credit and property debt funds](https://lambtoncapital.com.au/commercial-lenders/private-credit): Private credit and real estate debt funds in Australia, with published loan sizes, LVRs and sources.
+- [Invoice, trade and asset finance lenders](https://lambtoncapital.com.au/commercial-lenders/specialist-lenders): Invoice, trade and asset finance lenders in Australia, with published limits, LVRs and sources.
 
 ## Guides
 - [Business lending, September quarter 2026: construction up, property purchases down](https://lambtoncapital.com.au/guides/business-lending-september-quarter-2026): ABS Lending Indicators, September quarter 2026: business construction lending up 27.6%, property purchase lending down 6.4%, and what changed.

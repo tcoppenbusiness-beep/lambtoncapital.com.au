@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Build the 'Commercial lenders in Australia' page, CSV and sitemap entry.
+"""Build the commercial lender guide: hub, four tier pages, CSV, sitemap and llms.txt entries.
 
-Input:  data-src/lender-guide/lenders.json   (all researched lenders; only include=true are published)
-Output: public/commercial-lenders.html
+Input:  data-src/lender-guide/lenders.json   (only include=true are published)
+Output: public/commercial-lenders.html                   (hub, /commercial-lenders)
+        public/commercial-lenders/{banks,non-bank-lenders,private-credit,specialist-lenders}.html
         public/data/commercial-lenders.csv
-        public/sitemap.xml  (adds or updates the /commercial-lenders entry)
+        public/sitemap.xml, public/llms.txt  (hub and tier entries added or updated)
 
-Header and footer are copied from public/facts.html so the page matches the rest of the site.
-Run from anywhere:  python3 data-src/lender-guide/build.py [YYYY-MM-DD]
-The optional date is the sitemap lastmod and the page 'updated' date (default 2026-12-05).
-The checked date shown on the page is taken from the lender records (all share one date).
+Hub chrome is copied from public/facts.html (depth 0); tier pages use a depth 1 guide page so
+relative links resolve under /commercial-lenders/. Do NOT add an index.html in public/commercial-lenders/.
+Run:  python3 data-src/lender-guide/build.py [YYYY-MM-DD]   (page updated date and sitemap lastmod)
 """
 import csv
 import html
@@ -26,31 +26,138 @@ SITE = "https://lambtoncapital.com.au"
 SLUG = "commercial-lenders"
 URL = f"{SITE}/{SLUG}"
 CSV_PATH = "data/commercial-lenders.csv"
+GUIDE_CHROME_SRC = "guides/what-happens-when-a-commercial-facility-expires.html"
+EMAIL = "enquiries@lambtoncapital.com.au"
 
 e = html.escape
-
-TIERS = [  # (data tier value, section id, H2)
-    ("Big four bank", "big-four-banks", "Big four banks"),
-    ("Other bank", "other-banks", "Other banks"),
-    ("Non-bank lender", "non-bank-lenders", "Non-bank lenders"),
-    ("Private credit / real estate debt fund", "private-credit", "Private credit and real estate debt funds"),
-    ("Specialist (invoice, trade or asset)", "specialist-lenders", "Specialist invoice, trade and asset lenders"),
-]
 
 TITLE = "Commercial lenders in Australia: who lends what | Lambton Capital"
 META = ("Who lends what across Australian banks, non-banks and private credit, with published loan sizes "
         "and LVRs, each dated and sourced.")
 
+COMPLIANCE = ("General information only. Lambton Capital is preparing to launch and isn't yet accredited with these "
+              "lenders; figures can change, so check with the lender. Corrections: ")
+
+# Tier pages. tiers = data tier values (in display order).
+PAGES = [
+    dict(slug="banks", name="Banks", tiers=["Big four bank", "Other bank"],
+         title="Banks for commercial and business loans | Lambton Capital",
+         h1="Banks that make commercial loans",
+         meta="Banks that publish commercial and business loan terms in Australia, with loan sizes, LVRs and sources.",
+         lead=("Banks and other authorised deposit-taking institutions (ADIs) lend on standard commercial property and "
+               "business loans, and often suit established borrowers with clear financials."),
+         card="Deposit-taking lenders for standard commercial property and business loans.",
+         qa=[("What is Lease Doc?",
+              "Lease Doc is a low doc loan where the lender assesses repayment mainly from the property's lease income, "
+              "instead of full financial statements. Each lender sets its own limits on loan size, LVR and property type, "
+              "so check its published terms."),
+             ("Why do banks ask for so many documents?",
+              "Banks are regulated by APRA, the Australian Prudential Regulation Authority, and assess repayment ability and "
+              "security carefully. That usually means financial statements, tax returns, bank statements and a valuation. "
+              "Requirements vary by lender and loan.")],
+         related=[("commercial-property-finance", "Commercial property loans"), ("business-finance", "Business loans"),
+                  ("low-doc-commercial-loans", "Low doc commercial loans"), ("commercial-refinance", "Commercial refinance")]),
+    dict(slug="non-bank-lenders", name="Non-bank lenders", tiers=["Non-bank lender"],
+         title="Non-bank commercial lenders in Australia | Lambton Capital",
+         h1="Non-bank commercial lenders",
+         meta="Non-bank commercial lenders in Australia, with published loan sizes, LVRs and low doc terms.",
+         lead=("Non-bank lenders don't take deposits and often have more flexible policy, such as for low doc, bridging "
+               "or construction loans."),
+         card="Lenders without deposits, often with more flexible policy on low doc and bridging.",
+         qa=[("What is a non-bank lender?",
+              "A non-bank lender makes loans without taking deposits. It funds loans from sources such as warehouse "
+              "facilities, investors or its own capital. Many focus on specific loan types, such as low doc, bridging "
+              "or construction."),
+             ("Are non-bank lenders regulated?",
+              "Non-bank lenders are not authorised deposit-taking institutions, so APRA does not supervise them as it does "
+              "banks. Other laws can still apply, including credit licensing through ASIC, the Australian Securities and "
+              "Investments Commission, for regulated credit. Ask the lender what applies to its loan.")],
+         related=[("low-doc-commercial-loans", "Low doc commercial loans"), ("commercial-bridging-loans", "Commercial bridging loans"),
+                  ("construction-finance", "Commercial construction loans"), ("commercial-property-finance", "Commercial property loans")]),
+    dict(slug="private-credit", name="Private credit", tiers=["Private credit / real estate debt fund"],
+         title="Private lenders for property and development | Lambton Capital",
+         h1="Private credit and property debt funds",
+         meta="Private credit and real estate debt funds in Australia, with published loan sizes, LVRs and sources.",
+         lead=("Private credit and real estate debt funds lend investor money, often on short-term, development or "
+               "transitional loans secured by property."),
+         card="Investor-funded lenders for short-term, development and transitional property loans.",
+         qa=[("What is private credit?",
+              "Private credit is lending funded by investors rather than deposits. Funds lend on commercial property, "
+              "development and other deals, often over shorter terms. Terms, pricing and documents vary widely between funds."),
+             ("Why do some private lenders say wholesale clients only?",
+              "Wholesale client is a category in the Corporations Act 2001, usually tested by net assets, income or investor "
+              "type. Some funds limit who they deal with to meet their own licence and offer rules. The lender's terms say "
+              "whether that applies to a loan.")],
+         related=[("commercial-bridging-loans", "Commercial bridging loans"), ("development-finance", "Property development finance"),
+                  ("development-land-finance", "Development land finance"), ("construction-finance", "Commercial construction loans")]),
+    dict(slug="specialist-lenders", name="Specialist lenders", tiers=["Specialist (invoice, trade or asset)"],
+         title="Invoice, trade and asset finance lenders | Lambton Capital",
+         h1="Invoice, trade and asset finance lenders",
+         meta="Invoice, trade and asset finance lenders in Australia, with published limits, LVRs and sources.",
+         lead=("Specialist lenders fund invoices, trade documents or equipment, where the security is the receivable, "
+               "the trade or the asset itself."),
+         card="Lenders for invoice, trade and asset or equipment finance.",
+         qa=[("What is invoice finance?",
+              "Invoice finance lets a business borrow against unpaid invoices instead of waiting for customers to pay. "
+              "The lender advances part of the invoice value and is repaid when the customer pays. Terms and fees vary "
+              "by lender and facility."),
+             ("What is trade finance?",
+              "Trade finance funds the buying or shipping of goods, often for importers and exporters. Examples include "
+              "letters of credit and import loans. The goods or trade documents often form the security. Products and "
+              "limits vary by lender.")],
+         related=[("invoice-finance", "Invoice finance"), ("trade-finance", "Trade finance"),
+                  ("asset-equipment-finance", "Asset and equipment finance"), ("working-capital-finance", "Working capital finance")]),
+]
+
+HUB_RELATED = [("commercial-property-finance", "Commercial property loans"), ("business-finance", "Business loans"),
+               ("commercial-bridging-loans", "Commercial bridging loans"), ("development-finance", "Property development finance"),
+               ("construction-finance", "Commercial construction loans"), ("invoice-finance", "Invoice finance"),
+               ("trade-finance", "Trade finance"), ("asset-equipment-finance", "Asset and equipment finance"),
+               ("smsf-commercial-property-loans", "SMSF commercial property loans"),
+               ("low-doc-commercial-loans", "Low doc commercial loans"),
+               ("commercial-lending-conditions", "Our quarterly lending conditions data")]
+
+CSS = """<style>
+.lg-wrap{min-width:0;max-width:100%}
+.lg-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem;line-height:1.45}
+.lg-table th,.lg-table td{vertical-align:top;text-align:left;padding:12px 14px;overflow-wrap:anywhere;word-wrap:break-word}
+.lg-table thead th{font-size:.8rem;font-weight:600;color:var(--ink-2);border-bottom:1px solid var(--rule);background:var(--surface)}
+.lg-table tbody tr{border-bottom:1px solid var(--rule)}
+.lg-table tbody tr:last-child{border-bottom:0}
+.lg-table tbody tr:nth-child(even){background:rgba(15,42,56,.035)}
+.lg-table tbody th{font-weight:400}
+.lg-table strong{font-weight:600;color:var(--ink)}
+.lg-sub{display:block;font-size:.8rem;color:var(--ink-2);margin-top:4px}
+.lg-prod{font-size:.85rem}
+.lg-src{display:block;font-size:.8rem;margin-top:6px}
+.lg-src a{display:inline-block;padding:2px 4px;margin-right:2px}
+.lg-crumb{font-size:14px;color:var(--ink-2)}
+.lg-crumb a{color:var(--ink-2)}
+.lg-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:15px}
+.lg-note{font-size:14px;line-height:1.5;color:var(--ink-2);margin:0;max-width:820px}
+.lg-qa{max-width:820px}
+.lg-qa .h2{font-size:22px;line-height:1.3}
+.lg-bul{margin:0;padding-left:20px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+@media (max-width:720px){
+.lg-table,.lg-table tbody,.lg-table tr,.lg-table td,.lg-table th{display:block;width:auto}
+.lg-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.lg-table colgroup{display:none}
+.lg-table tbody tr{padding:12px 4px;background:none!important;border-bottom:1px solid var(--rule)}
+.lg-table td::before{content:attr(data-label);display:block;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+.lg-table td,.lg-table th{padding:6px 12px}
+.lg-table tbody th{padding-top:2px;font-size:1rem}
+}
+</style>"""
 
 def human(iso):
     d = date.fromisoformat(iso)
     return f"{d.day} {d.strftime('%B %Y')}"
 
 
-def chrome():
-    src = (PUBLIC / "facts.html").read_text()
+def chrome(depth):
+    src = (PUBLIC / ("facts.html" if depth == 0 else GUIDE_CHROME_SRC)).read_text()
     gtm = src[src.index("<!-- Google Tag Manager -->"):src.index("<!-- End Google Tag Manager -->") + len("<!-- End Google Tag Manager -->")]
-    body = src[src.index('<body data-depth="0">'):src.index("</header>") + len("</header>")]
+    body = src[src.index(f'<body data-depth="{depth}">'):src.index("</header>") + len("</header>")]
     footer = src[src.index('<footer class="site-footer">'):]
     return gtm, body, footer
 
@@ -73,89 +180,38 @@ def build_csv(rows):
                         r["checked"]])
 
 
-def table(rows, tier):
+def page_rows(rows, page):
+    return [r for t in page["tiers"] for r in rows if r["tier"] == t]
+
+
+def table(prows):
     trs = []
-    for r in (x for x in rows if x["tier"] == tier):
+    for r in prows:
         links = " ".join(
-            f'<a href="{e(u)}" rel="nofollow noopener" target="_blank" aria-label="Source {i} for {e(r["lender"])}">{i}</a>'
+            f'<a href="{e(u)}" rel="nofollow noopener" target="_blank" aria-label="Source {i} for {e(r["lender"])}">[{i}]</a>'
             for i, u in enumerate(r["source_urls"], 1))
+        sub = ""
+        if r["notes"]:
+            sub += f'<span class="lg-sub">{e(r["notes"])}</span>'
+        if r["states"] != "Not published":
+            sub += f'<span class="lg-sub">Lends: {e(r["states"])}</span>'
         trs.append(
-            f'<tr><th scope="row">{e(r["lender"])}</th><td>{e("; ".join(r["products"]))}</td>'
-            f'<td>{e(r["loan_size"])}</td><td>{e(r["max_lvr"])}</td><td>{e(r["low_doc"])}</td>'
-            f'<td>{e(r["states"])}</td><td>{e(r["notes"])}</td><td class="lg-src">{links}</td></tr>')
-    head = ("<thead><tr><th scope=\"col\">Lender</th><th scope=\"col\">Products</th><th scope=\"col\">Published loan size</th>"
-            "<th scope=\"col\">Published max LVR</th><th scope=\"col\">Low doc</th><th scope=\"col\">Where it lends</th>"
-            "<th scope=\"col\">Notes</th><th scope=\"col\">Source</th></tr></thead>")
-    return (f'<div class="card card-flush table-scroll lg-wrap"><table class="lg-table">{head}'
-            f'<tbody>{"".join(trs)}</tbody></table></div>'), len(trs)
+            f'<tr><th scope="row"><strong>{e(r["lender"])}</strong>{sub}</th>'
+            f'<td class="lg-prod" data-label="Products">{e(", ".join(r["products"]))}</td>'
+            f'<td data-label="Published loan size">{e(r["loan_size"])}</td>'
+            f'<td data-label="Max LVR">{e(r["max_lvr"])}</td>'
+            f'<td data-label="Low doc">{e(r["low_doc"])}<span class="lg-src">{links}</span></td></tr>')
+    cols = "".join(f'<col style="width:{w}%">' for w in (30, 20, 22, 16, 12))
+    head = ('<thead><tr><th scope="col">Lender</th><th scope="col">Products</th><th scope="col">Published loan size</th>'
+            '<th scope="col">Max LVR</th><th scope="col">Low doc and sources</th></tr></thead>')
+    return (f'<div class="card card-flush lg-wrap"><table class="lg-table"><colgroup>{cols}</colgroup>{head}'
+            f'<tbody>{"".join(trs)}</tbody></table></div>')
 
 
-def build_page(rows, updated):
-    gtm, body, footer = chrome()
-    enquiry, pref = (HERE / "enquiry-block.html").read_text().strip().split("\n\n", 1)
-    n = len(rows)
-    checked = rows[0]["checked"]
-    assert all(r["checked"] == checked for r in rows), "mixed checked dates"
-    checked_h, updated_h = human(checked), human(updated)
-    assert 50 <= len(TITLE) <= 65, len(TITLE)
-    assert len(META) <= 155, len(META)
-
-    org = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Lambton Capital Pty Ltd", "url": f"{SITE}/"}
-    article = {
-        "@context": "https://schema.org", "@type": "Article", "headline": "Commercial lenders in Australia",
-        "description": META, "url": URL, "datePublished": updated, "dateModified": updated, "inLanguage": "en-AU",
-        "author": {"@type": "Person", "@id": f"{SITE}/#founder", "name": "Thomas Coppen", "url": f"{SITE}/about"},
-        "publisher": org, "isPartOf": {"@type": "WebSite", "url": f"{SITE}/"},
-        "about": "Commercial and business lenders in Australia",
-    }
-    breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
-        {"@type": "ListItem", "position": 2, "name": "Commercial lenders in Australia", "item": URL}]}
-    ordered = [r for t, _, _ in TIERS for r in rows if r["tier"] == t]
-    itemlist = {"@context": "https://schema.org", "@type": "ItemList",
-                "name": "Australian commercial and business lenders", "numberOfItems": len(ordered),
-                "itemListElement": [{"@type": "ListItem", "position": i, "name": r["lender"]}
-                                    for i, r in enumerate(ordered, 1)]}
-    dataset = {
-        "@context": "https://schema.org", "@type": "Dataset",
-        "name": "Australian commercial lenders: published loan sizes, LVRs and products",
-        "description": ("Who lends what across Australian banks, non-bank lenders, private credit funds and specialist "
-                        "lenders, using figures each lender publishes on its own website, with source links and check date."),
-        "url": URL, "creator": org, "publisher": org, "dateModified": updated,
-        "spatialCoverage": {"@type": "Place", "name": "Australia"},
-        "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
-        "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/{CSV_PATH}"}],
-    }
-    ld = "".join(f'<script type="application/ld+json">\n{json.dumps(o, indent=1, ensure_ascii=False)}\n</script>\n'
-                 for o in (article, breadcrumb, itemlist, dataset))
-
-    toc_items = [("what-types", "What types of commercial lenders are there?"),
-                 ("how-to-read", "How do you read this table?")]
-    toc_items += [(sid, h2) for _, sid, h2 in TIERS]
-    toc_items += [("bank-or-non-bank", "When is a bank the better fit, and when is a non-bank or private lender?"),
-                  ("how-brokers-use", "How a broker uses a lender list like this"),
-                  ("related", "Related loan pages"), ("data", "Download the data and method")]
-    toc = "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc_items)
-
-    tier_sections, counts = [], {}
-    for k, (tier, sid, h2) in enumerate(TIERS):
-        tbl, c = table(rows, tier)
-        counts[h2] = c
-        tier_sections.append(
-            f'<section{" class=\"section-alt\"" if k % 2 == 0 else ""}><div class="wrap stack">'
-            f'<h2 class="h2" id="{sid}">{e(h2)}</h2>'
-            f'<p class="body-sm ink-2">{c} {"lender" if c == 1 else "lenders"}. Scroll sideways on small screens.</p>{tbl}</div></section>')
-
-    related = [("commercial-property-finance", "commercial property loans"), ("business-finance", "business loans"),
-               ("commercial-bridging-loans", "commercial bridging loans"), ("development-finance", "property development finance"),
-               ("construction-finance", "commercial construction loans"), ("invoice-finance", "invoice finance"),
-               ("trade-finance", "trade finance"), ("asset-equipment-finance", "asset and equipment finance"),
-               ("smsf-commercial-property-loans", "SMSF commercial property loans"),
-               ("low-doc-commercial-loans", "low doc commercial loans"),
-               ("commercial-lending-conditions", "our quarterly lending conditions data")]
-    related_html = "".join(f'<li><a href="{h}">{e(t[0].upper() + t[1:])}</a></li>' for h, t in related)
-
-    page = f"""<!doctype html>
+def head_html(gtm, title, meta, canonical, css_prefix, ld):
+    assert 50 <= len(title) <= 65, (len(title), title)
+    assert len(meta) <= 155, len(meta)
+    return f"""<!doctype html>
 <html lang="en-AU">
 <head>
 {gtm}
@@ -166,11 +222,11 @@ def build_page(rows, updated):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0F2A38">
-<title>{e(TITLE)}</title>
-<meta name="description" content="{e(META)}">
-<link rel="canonical" href="{URL}">
-<meta property="og:title" content="{e(TITLE)}">
-<meta property="og:description" content="{e(META)}">
+<title>{e(title)}</title>
+<meta name="description" content="{e(meta)}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(meta)}">
 <meta property="og:image" content="{SITE}/img/og-lambton-capital.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -180,96 +236,30 @@ def build_page(rows, updated):
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
-<style>.lg-wrap{{min-width:0;max-width:100%}} .lg-table{{min-width:1180px}} .lg-table th,.lg-table td{{vertical-align:top;font-size:14px;padding:12px 14px}} .lg-table tbody th{{font-weight:600;white-space:nowrap}} .lg-src a{{margin-right:8px}} .toc-list{{columns:2;column-gap:32px}} @media (max-width:700px){{.toc-list{{columns:1}}}}</style>
+<link rel="stylesheet" href="{css_prefix}css/site.css">
+{CSS}
 {ld}</head>
-{body}
+"""
 
-<main id="main">
 
-  <section class="section-tight">
-    <div class="wrap stack">
-      <p class="eyebrow">Lender guide · checked {e(checked_h)}</p>
-      <h1 class="h1">Commercial lenders in Australia</h1>
-      <p class="lead max-820">This page lists {n} Australian lenders that make commercial and business loans, grouped by type, with the loan sizes, LVRs and products each publishes on its own website. Checked {e(checked_h)}.</p>
-      <p class="prelaunch-note max-820"><strong>General information only, not a recommendation.</strong> Figures are what each lender publishes and can change; check with the lender. Lambton Capital is preparing to launch and is not yet accredited with any lender listed, so a listing does not mean we can arrange a loan with that lender. Spotted an error? Email <a href="mailto:enquiries@lambtoncapital.com.au">enquiries@lambtoncapital.com.au</a>.</p>
-      <nav aria-label="Contents" class="max-820"><p class="label">Contents</p><ul class="scan-list toc-list">{toc}</ul></nav>
-    </div>
-  </section>
+def ld_block(objs):
+    return "".join(f'<script type="application/ld+json">\n{json.dumps(o, indent=1, ensure_ascii=False)}\n</script>\n' for o in objs)
 
-  <section>
-    <div class="wrap stack">
-      <h2 class="h2" id="what-types">What types of commercial lenders are there?</h2>
-      <p class="answer-first">Australian commercial lenders fall into four broad groups, and each tends to suit a different kind of deal.</p>
-      <ul class="scan-list">
-        <li><strong>Banks.</strong> Banks and other authorised deposit-taking institutions (ADIs) are regulated by APRA, the Australian Prudential Regulation Authority. They typically lend to established borrowers on standard commercial property and business loans.</li>
-        <li><strong>Non-bank lenders.</strong> They do not take deposits and often have more flexible policy, such as for low doc, bridging or construction loans.</li>
-        <li><strong>Private credit and real estate debt funds.</strong> They lend investor money, commonly on short-term, development or transitional loans secured by property.</li>
-        <li><strong>Specialist lenders.</strong> They focus on invoice, trade or asset and equipment finance, where the security is receivables, trade documents or the asset itself.</li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="section-alt">
-    <div class="wrap stack">
-      <h2 class="h2" id="how-to-read">How do you read this table?</h2>
-      <p class="answer-first">Each row shows only what the lender states on its own website, so gaps are common and are not a sign a lender cannot do something.</p>
-      <ul class="scan-list">
-        <li><strong>Not published.</strong> The lender does not state it publicly.</li>
-        <li><strong>LVR.</strong> Loan-to-value ratio: the loan as a percentage of the property's value. Max LVR is the highest figure the lender states.</li>
-        <li><strong>Low doc.</strong> Lending assessed on less than full financial statements. Lease doc loans use the property's lease income to support the loan.</li>
-        <li><strong>ADI.</strong> Authorised deposit-taking institution, a bank, building society or credit union on the APRA register.</li>
-      </ul>
-    </div>
-  </section>
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Lambton Capital Pty Ltd", "url": f"{SITE}/"}
 
-{"".join(tier_sections)}
 
-  <section>
-    <div class="wrap stack">
-      <h2 class="h2" id="bank-or-non-bank">When is a bank the better fit, and when is a non-bank or private lender?</h2>
-      <p class="answer-first">It depends on the property, your documents, the timing and how the loan will be repaid, so neither type is better for everyone.</p>
-      <p class="body max-820">Banks often suit established borrowers with clear financials, standard security and a longer-term need. Non-bank and private lenders often have more flexible policy, for example on bridging, development, or limited documents, but terms can be shorter and costs can be higher. Many borrowers use both over time, such as a short-term loan first and a refinance to a bank later. This is general information, not a recommendation.</p>
-    </div>
-  </section>
+def article(headline, desc, url, updated):
+    return {
+        "@context": "https://schema.org", "@type": "Article", "headline": headline,
+        "description": desc, "url": url, "datePublished": updated, "dateModified": updated, "inLanguage": "en-AU",
+        "author": {"@type": "Person", "@id": f"{SITE}/#founder", "name": "Thomas Coppen", "url": f"{SITE}/about"},
+        "publisher": ORG, "isPartOf": {"@type": "WebSite", "url": f"{SITE}/"},
+        "about": "Commercial and business lenders in Australia"}
 
-  <section class="section-alt">
-    <div class="wrap stack">
-      <h2 class="h2" id="how-brokers-use">How a broker uses a lender list like this</h2>
-      <p class="answer-first">A broker compares each lender's policy against your deal, across banks, non-banks and private lenders, then explains the options.</p>
-      <p class="body max-820">We look at loan size, LVR, property type, documents and timing, and a list like this is a starting point rather than a shortlist or an offer. We disclose our commission before you sign; see <a href="fees">how we're paid</a>. For the steps from first enquiry to settlement, see <a href="how-it-works">how it works</a>.</p>
-    </div>
-  </section>
 
-  <section>
-    <div class="wrap stack">
-      <h2 class="h2" id="related">Related loan pages</h2>
-      <p class="answer-first">Each loan type below has its own page with how it works, what lenders ask for and where it fits.</p>
-      <ul class="scan-list">{related_html}</ul>
-    </div>
-  </section>
-
-  <section class="section-alt">
-    <div class="wrap stack">
-      <h2 class="h2" id="data">Download the data and method</h2>
-      <p class="body max-820"><a class="btn btn-secondary" href="{CSV_PATH}" download>Download the lender table (CSV)</a></p>
-      <p class="body-sm max-820">Licence: the compiled table is free to use under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Please cite Lambton Capital, "Commercial lenders in Australia", {e(updated_h)}, lambtoncapital.com.au/{SLUG}. Lender names and figures remain those of each lender.</p>
-      <p class="body-sm max-820"><strong>Method.</strong> Sources are the lenders' own websites and the APRA register of authorised deposit-taking institutions. Checked {e(checked_h)}; refreshed quarterly. Lenders that have exited or do not publish their terms are not listed.</p>
-    </div>
-  </section>
-
-  <section class="cta-strip">
-    <div class="wrap">
-      <div class="cta-strip-inner">
-        <div>
-          <p class="cta-strip-title">Want your deal compared against lender policy?</p>
-          <p class="cta-strip-text">Five short questions, about 2 minutes. Early enquiries get a written reply within two business days.</p>
-        </div>
-        <a href="#enquiry" class="btn btn-primary" data-cta="mid">Get a deal assessment</a>
-      </div>
-    </div>
-  </section>
-
+def tail(enquiry, pref, updated, updated_h, footer, prefix):
+    return f"""
   {enquiry}
 
 </main>
@@ -278,32 +268,163 @@ def build_page(rows, updated):
 
   <section class="reviewed-section" aria-label="Page review">
     <div class="wrap">
-      <p class="reviewed-by">Reviewed by <a href="about">Thomas Coppen</a>, Founder · Updated <time datetime="{updated}">{e(updated_h)}</time></p>
+      <p class="reviewed-by">Reviewed by <a href="{prefix}about">Thomas Coppen</a>, Founder · Updated <time datetime="{updated}">{e(updated_h)}</time></p>
     </div>
   </section>
 
 {footer}"""
+
+
+def links_ul(items, prefix):
+    return '<ul class="lg-links">' + "".join(f'<li><a href="{prefix}{h}">{e(t)}</a></li>' for h, t in items) + "</ul>"
+
+
+def build_hub(rows, updated):
+    gtm, body, footer = chrome(0)
+    enquiry, pref = (HERE / "enquiry-block.html").read_text().strip().split("\n\n", 1)
+    n = len(rows)
+    checked_h, updated_h = human(rows[0]["checked"]), human(updated)
+    art = article("Commercial lenders in Australia", META, URL, updated)
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Commercial lenders in Australia", "item": URL}]}
+    il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Commercial lenders by type",
+          "numberOfItems": len(PAGES),
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": p["name"], "url": f"{URL}/{p['slug']}"}
+                              for i, p in enumerate(PAGES, 1)]}
+    ds = {"@context": "https://schema.org", "@type": "Dataset",
+          "name": "Australian commercial lenders: published loan sizes, LVRs and products",
+          "description": ("Who lends what across Australian banks, non-bank lenders, private credit funds and specialist "
+                          "lenders, using figures each lender publishes on its own website, with source links and check date."),
+          "url": URL, "creator": ORG, "publisher": ORG, "dateModified": updated,
+          "spatialCoverage": {"@type": "Place", "name": "Australia"},
+          "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True,
+          "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE}/{CSV_PATH}"}]}
+    cards = []
+    for p in PAGES:
+        pr = page_rows(rows, p)
+        names = ", ".join(r["lender"] for r in pr[:4])
+        cards.append(
+            f'<div class="card stack" style="gap:10px"><h2 class="h3"><a href="{SLUG}/{p["slug"]}">{e(p["name"])}</a></h2>'
+            f'<p class="body-sm"><strong>{len(pr)} lenders</strong></p><p class="body-sm">{e(p["card"])}</p>'
+            f'<p class="body-sm">e.g. {e(names)}</p></div>')
+    page = head_html(gtm, TITLE, META, URL, "", ld_block([art, bc, il, ds])) + body + f"""
+
+<main id="main">
+
+  <section class="section-tight">
+    <div class="wrap stack">
+      <h1 class="h1">Commercial lenders in Australia</h1>
+      <p class="lead max-820">We list {n} lenders, grouped by type. Figures come from each lender's own website, checked {e(checked_h)}.</p>
+      <p class="lg-note">{e(COMPLIANCE)}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <div class="grid-2">{"".join(cards)}</div>
+      <div class="stack" style="gap:10px">
+        <p class="label">How to read the tables</p>
+        <ul class="lg-bul">
+          <li><strong>Not published:</strong> the lender doesn't state it online.</li>
+          <li><strong>LVR:</strong> loan-to-value ratio, the loan as a share of property value.</li>
+          <li><strong>Lease Doc or low doc:</strong> assessed on less than full financials.</li>
+          <li><strong>ADI:</strong> authorised deposit-taking institution, regulated by APRA.</li>
+        </ul>
+      </div>
+      <div class="stack" style="gap:10px">
+        <p class="body-sm"><a class="btn btn-secondary" href="{CSV_PATH}" download>Download the lender table (CSV)</a></p>
+        <p class="lg-note">Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Cite Lambton Capital, "Commercial lenders in Australia", {e(updated_h)}.</p>
+        <p class="lg-note"><strong>Method:</strong> lenders' own websites and the APRA register, refreshed quarterly.</p>
+      </div>
+      <div class="stack" style="gap:10px">
+        <p class="label">Related loan pages</p>
+        {links_ul(HUB_RELATED, "")}
+      </div>
+    </div>
+  </section>
+""" + tail(enquiry, pref, updated, updated_h, footer, "")
     (PUBLIC / f"{SLUG}.html").write_text(page)
-    return counts
+
+
+def build_tier(rows, p, updated):
+    gtm, body, footer = chrome(1)
+    enquiry, pref = (HERE / "enquiry-block.html").read_text().strip().split("\n\n", 1)
+    updated_h = human(updated)
+    url = f"{URL}/{p['slug']}"
+    pr = page_rows(rows, p)
+    art = article(p["h1"], p["meta"], url, updated)
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Commercial lenders", "item": URL},
+        {"@type": "ListItem", "position": 3, "name": p["name"], "item": url}]}
+    il = {"@context": "https://schema.org", "@type": "ItemList", "name": p["h1"], "numberOfItems": len(pr),
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": r["lender"]} for i, r in enumerate(pr, 1)]}
+    qa = "".join(f'<div class="lg-qa stack" style="gap:8px"><h2 class="h2">{e(q)}</h2><p class="body-sm">{e(a)}</p></div>'
+                 for q, a in p["qa"])
+    others = [(o["slug"], o["name"]) for o in PAGES if o is not p]
+    others.insert(0, ("../commercial-lenders", "All commercial lenders"))
+    page = head_html(gtm, p["title"], p["meta"], url, "../", ld_block([art, bc, il])) + body + f"""
+
+<main id="main">
+
+  <section class="section-tight">
+    <div class="wrap stack">
+      <nav class="lg-crumb" aria-label="Breadcrumb"><a href="../">Home</a> &gt; <a href="../{SLUG}">Commercial lenders</a> &gt; {e(p["name"])}</nav>
+      <h1 class="h1">{e(p["h1"])}</h1>
+      <p class="lead max-820">{e(p["lead"])}</p>
+      <p class="lg-note">{e(COMPLIANCE)}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      {table(pr)}
+      {qa}
+      <div class="stack" style="gap:10px">
+        <p class="label">Other lender types</p>
+        {links_ul(others, "")}
+      </div>
+      <div class="stack" style="gap:10px">
+        <p class="label">Related loan pages</p>
+        {links_ul(p["related"], "../")}
+      </div>
+    </div>
+  </section>
+""" + tail(enquiry, pref, updated, updated_h, footer, "../")
+    (PUBLIC / SLUG).mkdir(exist_ok=True)
+    (PUBLIC / SLUG / f"{p['slug']}.html").write_text(page)
+    return len(pr)
 
 
 def update_sitemap(updated):
     p = PUBLIC / "sitemap.xml"
     s = p.read_text()
-    entry = f"  <url><loc>{URL}</loc><lastmod>{updated}</lastmod></url>\n"
-    pat = re.compile(r"  <url><loc>" + re.escape(URL) + r"</loc>.*?</url>\n")
-    if pat.search(s):
-        s = pat.sub(entry, s)
-    else:
-        anchor = f"  <url><loc>{SITE}/commercial-lending-conditions</loc>"
-        s = s.replace(anchor, entry + anchor, 1)
+    for u in [URL] + [f"{URL}/{pg['slug']}" for pg in PAGES]:
+        entry = f"  <url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n"
+        pat = re.compile(r"  <url><loc>" + re.escape(u) + r"</loc>.*?</url>\n")
+        if pat.search(s):
+            s = pat.sub(entry, s)
+        else:
+            anchor = f"  <url><loc>{SITE}/commercial-lending-conditions</loc>"
+            assert anchor in s
+            s = s.replace(anchor, entry + anchor, 1)
     p.write_text(s)
+
+
+def update_llms(n):
+    p = PUBLIC / "llms.txt"
+    orig = p.read_text().split("\n")
+    idx = next(i for i, l in enumerate(orig) if "/commercial-lenders" in l)
+    new = [f"- [Commercial lenders in Australia: who lends what]({URL}): {n} banks, non-bank lenders, private credit funds and "
+           f"specialist lenders by type, with the loan sizes, LVRs and products each publishes, dated and sourced; "
+           f"CSV at {SITE}/{CSV_PATH}; free to cite under CC BY 4.0"]
+    for pg in PAGES:
+        new.append(f"- [{pg['h1']}]({URL}/{pg['slug']}): {pg['meta']}")
+    out = [l for l in orig if "/commercial-lenders" not in l]
+    out[idx:idx] = new
+    p.write_text("\n".join(out))
 
 
 if __name__ == "__main__":
     updated = sys.argv[1] if len(sys.argv) > 1 else "2026-12-05"
     rows = load()
+    checked = rows[0]["checked"]
+    assert all(r["checked"] == checked for r in rows), "mixed checked dates"
     build_csv(rows)
-    counts = build_page(rows, updated)
+    build_hub(rows, updated)
+    counts = {p["slug"]: build_tier(rows, p, updated) for p in PAGES}
+    assert sum(counts.values()) == len(rows), counts
     update_sitemap(updated)
-    print(f"Built {SLUG}.html with {len(rows)} lenders; per tier: {counts}")
+    update_llms(len(rows))
+    print(f"Built hub + tier pages for {len(rows)} lenders; per page: {counts}")
