@@ -208,7 +208,7 @@ def page_rows(rows, page):
 def lvr_stats(prows):
     vals = []
     for r in prows:
-        if r["max_lvr"] == "Not published":
+        if r["max_lvr"].startswith("Not published"):
             continue
         pcts = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*%", r["max_lvr"])]
         if pcts:
@@ -227,7 +227,7 @@ def glance_bullets(prows):
     else:
         out.append(f"Published maximum LVRs range from {st['min']}% to {st['max']}% ({k} of {n} lenders publish one).")
     y = sum(1 for r in prows if r["low_doc"].startswith("Yes"))
-    out.append(f"{y} of {n} offer low doc or Lease Doc options.")
+    out.append(f"{y} of {n} {'offers' if y == 1 else 'offer'} low doc or Lease Doc options.")
     return out
 
 

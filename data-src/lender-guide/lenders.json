@@ -494,7 +494,7 @@
    "Overdraft / line of credit"
   ],
   "loan_size": "$2k to $1m: loans $5k to $500k, Business Loan Plus $500k to $1m, line of credit $2k to $500k",
-  "max_lvr": "Up to 100% with property security (Business Loan Plus)",
+  "max_lvr": "Not published for commercial property (Business Loan Plus allows up to 100% against property security)",
   "low_doc": "Not published",
   "states": "Not published",
   "notes": "Unsecured up to $150k, security over assets above that. Business Loan Plus needs property security, 3 years trading and $2m turnover.",
