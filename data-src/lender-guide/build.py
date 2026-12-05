@@ -40,7 +40,7 @@ COMPLIANCE = ("General information only. Lambton Capital is preparing to launch 
 
 # Tier pages. tiers = data tier values (in display order).
 PAGES = [
-    dict(slug="banks", name="Banks", tiers=["Big four bank", "Other bank"],
+    dict(slug="banks", cap="Banks", name="Banks", tiers=["Big four bank", "Other bank"],
          title="Banks for commercial and business loans | Lambton Capital",
          h1="Banks that make commercial loans",
          meta="Banks that publish commercial and business loan terms in Australia, with loan sizes, LVRs and sources.",
@@ -55,9 +55,13 @@ PAGES = [
               "Banks are regulated by APRA, the Australian Prudential Regulation Authority, and assess repayment ability and "
               "security carefully. That usually means financial statements, tax returns, bank statements and a valuation. "
               "Requirements vary by lender and loan.")],
+         qa_extra=("What LVR do banks allow on commercial property?",
+                   "Published maximum LVRs (loan-to-value ratios) on this page range from {min}% to {max}%, and {unpub} of {n} banks "
+                   "don't publish one. The LVR a lender actually allows depends on the property type, the lease and the borrower, "
+                   "so check the lender's own terms."),
          related=[("commercial-property-finance", "Commercial property loans"), ("business-finance", "Business loans"),
                   ("low-doc-commercial-loans", "Low doc commercial loans"), ("commercial-refinance", "Commercial refinance")]),
-    dict(slug="non-bank-lenders", name="Non-bank lenders", tiers=["Non-bank lender"],
+    dict(slug="non-bank-lenders", cap="Non-bank lenders", name="Non-bank lenders", tiers=["Non-bank lender"],
          title="Non-bank commercial lenders in Australia | Lambton Capital",
          h1="Non-bank commercial lenders",
          meta="Non-bank commercial lenders in Australia, with published loan sizes, LVRs and low doc terms.",
@@ -72,9 +76,13 @@ PAGES = [
               "Non-bank lenders are not authorised deposit-taking institutions, so APRA does not supervise them as it does "
               "banks. Other laws can still apply, including credit licensing through ASIC, the Australian Securities and "
               "Investments Commission, for regulated credit. Ask the lender what applies to its loan.")],
+         qa_extra=("What LVR do non-bank lenders allow?",
+                   "Published maximum LVRs (loan-to-value ratios) on this page range from {min}% to {max}%, and {unpub} of {n} "
+                   "non-bank lenders don't publish one. The LVR a lender actually allows depends on the loan type, the property and "
+                   "the borrower, so check the lender's own terms."),
          related=[("low-doc-commercial-loans", "Low doc commercial loans"), ("commercial-bridging-loans", "Commercial bridging loans"),
                   ("construction-finance", "Commercial construction loans"), ("commercial-property-finance", "Commercial property loans")]),
-    dict(slug="private-credit", name="Private credit", tiers=["Private credit / real estate debt fund"],
+    dict(slug="private-credit", cap="Private credit and property debt funds", name="Private credit", tiers=["Private credit / real estate debt fund"],
          title="Private lenders for property and development | Lambton Capital",
          h1="Private credit and property debt funds",
          meta="Private credit and real estate debt funds in Australia, with published loan sizes, LVRs and sources.",
@@ -88,9 +96,13 @@ PAGES = [
               "Wholesale client is a category in the Corporations Act 2001, usually tested by net assets, income or investor "
               "type. Some funds limit who they deal with to meet their own licence and offer rules. The lender's terms say "
               "whether that applies to a loan.")],
+         qa_extra=("How short are private credit loans?",
+                   "Private credit loans are often measured in months rather than years. They are commonly used for bridging, "
+                   "construction and residual stock loans. Terms vary by lender, so check the notes column in the table and the "
+                   "lender's own published terms for each loan."),
          related=[("commercial-bridging-loans", "Commercial bridging loans"), ("development-finance", "Property development finance"),
                   ("development-land-finance", "Development land finance"), ("construction-finance", "Commercial construction loans")]),
-    dict(slug="specialist-lenders", name="Specialist lenders", tiers=["Specialist (invoice, trade or asset)"],
+    dict(slug="specialist-lenders", cap="Invoice, trade and asset finance lenders", name="Specialist lenders", tiers=["Specialist (invoice, trade or asset)"],
          title="Invoice, trade and asset finance lenders | Lambton Capital",
          h1="Invoice, trade and asset finance lenders",
          meta="Invoice, trade and asset finance lenders in Australia, with published limits, LVRs and sources.",
@@ -105,6 +117,10 @@ PAGES = [
               "Trade finance funds the buying or shipping of goods, often for importers and exporters. Examples include "
               "letters of credit and import loans. The goods or trade documents often form the security. Products and "
               "limits vary by lender.")],
+         qa_extra=("What is asset and equipment finance?",
+                   'Asset and equipment finance is a loan or lease secured by the vehicle or equipment being bought. A chattel '
+                   'mortgage is one common structure. Terms, fees and eligible assets vary by lender. See our guide to '
+                   '<a href="../asset-equipment-finance">asset and equipment finance</a> for more.'),
          related=[("invoice-finance", "Invoice finance"), ("trade-finance", "Trade finance"),
                   ("asset-equipment-finance", "Asset and equipment finance"), ("working-capital-finance", "Working capital finance")]),
 ]
@@ -132,6 +148,10 @@ CSS = """<style>
 .lg-prod{font-size:.85rem}
 .lg-src{display:block;font-size:.8rem;margin-top:6px}
 .lg-src a{display:inline-block;padding:2px 4px;margin-right:2px}
+.lg-cap{caption-side:top;text-align:left;font-size:.8rem;line-height:1.4;color:var(--ink-2);padding:10px 14px}
+.lg-glance{max-width:820px;padding:14px 18px}
+.lg-glance .label{margin:0 0 6px}
+.lg-glance ul{margin:0;padding-left:18px;font-size:.9rem;line-height:1.5;color:var(--ink-2)}
 .lg-crumb{font-size:14px;color:var(--ink-2)}
 .lg-crumb a{color:var(--ink-2)}
 .lg-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:15px}
@@ -185,7 +205,38 @@ def page_rows(rows, page):
     return [r for t in page["tiers"] for r in rows if r["tier"] == t]
 
 
-def table(prows):
+def lvr_stats(prows):
+    vals = []
+    for r in prows:
+        if r["max_lvr"] == "Not published":
+            continue
+        pcts = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*%", r["max_lvr"])]
+        if pcts:
+            vals.append(max(pcts))
+    f = lambda v: str(int(v)) if v == int(v) else str(v)
+    return dict(n=len(prows), k=len(vals), unpub=len(prows) - len(vals),
+                min=f(min(vals)) if vals else "", max=f(max(vals)) if vals else "")
+
+
+def glance_bullets(prows):
+    st = lvr_stats(prows)
+    n, k = st["n"], st["k"]
+    out = [f"{n} lenders listed."]
+    if k < 2:
+        out.append(f"{k} of {n} lenders publish a maximum LVR.")
+    else:
+        out.append(f"Published maximum LVRs range from {st['min']}% to {st['max']}% ({k} of {n} lenders publish one).")
+    y = sum(1 for r in prows if r["low_doc"].startswith("Yes"))
+    out.append(f"{y} of {n} offer low doc or Lease Doc options.")
+    return out
+
+
+def glance_html(prows):
+    lis = "".join(f"<li>{e(b)}</li>" for b in glance_bullets(prows))
+    return f'<div class="card lg-glance stack" style="gap:6px"><p class="label">At a glance</p><ul>{lis}</ul></div>'
+
+
+def table(prows, caption):
     trs = []
     for r in prows:
         links = " ".join(
@@ -205,7 +256,7 @@ def table(prows):
     cols = "".join(f'<col style="width:{w}%">' for w in (30, 20, 22, 16, 12))
     head = ('<thead><tr><th scope="col">Lender</th><th scope="col">Products</th><th scope="col">Published loan size</th>'
             '<th scope="col">Max LVR</th><th scope="col">Low doc and sources</th></tr></thead>')
-    return (f'<div class="card card-flush lg-wrap"><table class="lg-table"><colgroup>{cols}</colgroup>{head}'
+    return (glance_html(prows) + f'<div class="card card-flush lg-wrap"><table class="lg-table"><caption class="lg-cap">{e(caption)}</caption><colgroup>{cols}</colgroup>{head}'
             f'<tbody>{"".join(trs)}</tbody></table></div>')
 
 
@@ -284,7 +335,7 @@ def build_hub(rows, updated):
     gtm, body, footer = chrome(0)
     enquiry, pref = (HERE / "enquiry-block.html").read_text().strip().split("\n\n", 1)
     n = len(rows)
-    checked_h, updated_h = human(rows[0]["checked"]), human(updated)
+    checked_h, updated_h = human(max(r["checked"] for r in rows)), human(updated)
     art = article("Commercial lenders in Australia", META, URL, updated)
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
@@ -317,6 +368,7 @@ def build_hub(rows, updated):
     <div class="wrap stack">
       <h1 class="h1">Commercial lenders in Australia</h1>
       <p class="lead max-820">We list {n} lenders, grouped by type. Figures come from each lender's own website, checked {e(checked_h)}.</p>
+      <p class="body-sm">{n} lenders across {len(PAGES)} groups; checked {e(checked_h)}.</p>
       <p class="lg-note">{e(COMPLIANCE)}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
       <div class="grid-2">{"".join(cards)}</div>
       <div class="stack" style="gap:10px">
@@ -356,8 +408,13 @@ def build_tier(rows, p, updated):
         {"@type": "ListItem", "position": 3, "name": p["name"], "item": url}]}
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": p["h1"], "numberOfItems": len(pr),
           "itemListElement": [{"@type": "ListItem", "position": i, "name": r["lender"]} for i, r in enumerate(pr, 1)]}
-    qa = "".join(f'<div class="lg-qa stack" style="gap:8px"><h2 class="h2">{e(q)}</h2><p class="body-sm">{e(a)}</p></div>'
-                 for q, a in p["qa"])
+    checked_h = human(max(r["checked"] for r in rows))
+    caption = f'{p["cap"]} making commercial and business loans in Australia, checked {checked_h}. Source: each lender\'s own website.'
+    st = lvr_stats(pr)
+    qq, qa_txt = p["qa_extra"]
+    qa_all = list(p["qa"]) + [(qq, qa_txt.format(**st) if "{" in qa_txt else qa_txt)]
+    qa = "".join(f'<div class="lg-qa stack" style="gap:8px"><h2 class="h2">{e(q)}</h2><p class="body-sm">{a if "<a " in a else e(a)}</p></div>'
+                 for q, a in qa_all)
     others = [(o["slug"], o["name"]) for o in PAGES if o is not p]
     others.insert(0, ("../commercial-lenders", "All commercial lenders"))
     page = head_html(gtm, p["title"], p["meta"], url, "../", ld_block([art, bc, il])) + body + f"""
@@ -370,7 +427,7 @@ def build_tier(rows, p, updated):
       <h1 class="h1">{e(p["h1"])}</h1>
       <p class="lead max-820">{e(p["lead"])}</p>
       <p class="lg-note">{e(COMPLIANCE)}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
-      {table(pr)}
+      {table(pr, caption)}
       {qa}
       <div class="stack" style="gap:10px">
         <p class="label">Other lender types</p>
@@ -420,12 +477,12 @@ def update_llms(n):
 if __name__ == "__main__":
     updated = sys.argv[1] if len(sys.argv) > 1 else "2026-12-05"
     rows = load()
-    checked = rows[0]["checked"]
-    assert all(r["checked"] == checked for r in rows), "mixed checked dates"
     build_csv(rows)
     build_hub(rows, updated)
     counts = {p["slug"]: build_tier(rows, p, updated) for p in PAGES}
     assert sum(counts.values()) == len(rows), counts
     update_sitemap(updated)
     update_llms(len(rows))
+    for pg in PAGES:
+        print(pg["slug"], glance_bullets(page_rows(rows, pg)))
     print(f"Built hub + tier pages for {len(rows)} lenders; per page: {counts}")
