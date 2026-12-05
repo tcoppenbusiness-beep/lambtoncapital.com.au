@@ -119,6 +119,7 @@ HUB_RELATED = [("commercial-property-finance", "Commercial property loans"), ("b
 
 CSS = """<style>
 .lg-wrap{min-width:0;max-width:100%}
+@media (min-width:1024px){.lg-wrap{width:min(1150px,calc(100vw - 64px));max-width:none;position:relative;left:50%;transform:translateX(-50%)}}
 .lg-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.9rem;line-height:1.45}
 .lg-table th,.lg-table td{vertical-align:top;text-align:left;padding:12px 14px;overflow-wrap:anywhere;word-wrap:break-word}
 .lg-table thead th{font-size:.8rem;font-weight:600;color:var(--ink-2);border-bottom:1px solid var(--rule);background:var(--surface)}
