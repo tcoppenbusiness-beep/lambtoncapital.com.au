@@ -538,7 +538,7 @@ body.has-sticky-bar{ padding-bottom:0; }
 .hero-home img[src$="construction.webp"]{ object-position:50% 60%; }
 .hero-home img[src$="expiry-estate.webp"]{ object-position:50% 50%; }
 
-/* Google Preferred Sources strip (above footer, indexed pages only) */
+/* Google Favorites strip (above footer, indexed pages only) */
 .pref-source{ background:var(--surface); border-top:1px solid var(--rule); padding:0 !important; }
 .pref-source-inner{ display:flex; flex-direction:column; align-items:flex-start; gap:16px; padding:28px var(--gutter); }
 @media (min-width:768px){ .pref-source-inner{ flex-direction:row; align-items:center; justify-content:space-between; gap:32px; } }

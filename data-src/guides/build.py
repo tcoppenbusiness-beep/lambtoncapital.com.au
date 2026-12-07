@@ -17,14 +17,14 @@ PUBLIC = ROOT / "public"
 SRC = Path(__file__).resolve().parent
 SITE = "https://lambtoncapital.com.au"
 BLOCK_START, BLOCK_END = "<!-- guides:related -->", "<!-- /guides:related -->"
-PREF_SOURCE = """<section class="pref-source" aria-label="Follow Lambton Capital on Google">
+PREF_SOURCE = """<section class="pref-source" aria-label="Add Lambton Capital to your Google Favorites">
   <div class="wrap pref-source-inner">
     <div class="pref-source-copy">
       <p class="pref-source-title">See Lambton Capital first in Google</p>
-      <p class="pref-source-text">Add us as a preferred source and our deal notes and guides are highlighted for you in Top Stories, AI Overviews and AI Mode.</p>
+      <p class="pref-source-text">Add us to your Google Favorites and our guides and lending data are highlighted for you in Top Stories, AI Overviews, AI Mode and Discover.</p>
     </div>
     <div class="pref-source-btn" google-add-preferred-source-btn data-lang="en">
-      <a class="btn btn-secondary" href="https://www.google.com/preferences/source?q=lambtoncapital.com.au" target="_blank" rel="noopener">Add as a preferred source on Google</a>
+      <a class="btn btn-secondary" href="https://www.google.com/preferences/favorites?q=lambtoncapital.com.au" target="_blank" rel="noopener">Add to Favorites on Google</a>
     </div>
   </div>
 </section>
