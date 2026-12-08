@@ -1,0 +1,55 @@
+{
+  "kind": "Event note",
+  "title": "RBA holds the cash rate at 4.85%: what it means for commercial borrowers",
+  "description": "The RBA left the cash rate at 4.85% on 8 December 2026. What it means for business and commercial property loan repayments, with a worked example.",
+  "seo_title": "RBA cash rate December 2026: business loans | Lambton Capital",
+  "published": "2026-12-08",
+  "updated": "2026-12-08",
+  "updated_human": "8 December 2026",
+  "keywords": [
+    "RBA cash rate December 2026",
+    "RBA decision",
+    "cash rate 4.85%",
+    "commercial loan rates",
+    "business loan repayments",
+    "small business lending rates",
+    "Australia"
+  ],
+  "related_from": [
+    "commercial-lending-conditions.html",
+    "business-loan-refinance.html",
+    "commercial-refinance.html",
+    "refinance-facility-expiry.html",
+    "business-finance.html"
+  ],
+  "faq": [
+    {
+      "q": "What is the RBA cash rate in December 2026?",
+      "a": "4.85%. The Reserve Bank's Monetary Policy Board left the cash rate target unchanged at 4.85% on 8 December 2026, in a unanimous decision (RBA media release 2026-33)."
+    },
+    {
+      "q": "How much does a 0.25 point rate rise add to a $1.5m business loan?",
+      "a": "About $3,750 a year in interest on an interest-only loan, or roughly $313 a month. At the October 2026 small business average of 7.63%, annual interest on $1.5m is $114,450."
+    }
+  ],
+  "card_image": {
+    "base": "city-sydney",
+    "variants": [
+      800
+    ],
+    "width": 1800,
+    "height": 1349,
+    "alt": "Sydney city skyline"
+  },
+  "hero_image": {
+    "base": "bg/curved-glass-office-building",
+    "variants": [
+      800,
+      1600
+    ],
+    "width": 1600,
+    "height": 1200,
+    "alt": "Curved glass office building"
+  },
+  "photo_sections": []
+}

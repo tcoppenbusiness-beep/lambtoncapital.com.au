@@ -59,6 +59,7 @@
 ## Guides
 - [Business lending, September quarter 2026: construction up, property purchases down](https://lambtoncapital.com.au/guides/business-lending-september-quarter-2026): ABS Lending Indicators, September quarter 2026: business construction lending up 27.6%, property purchase lending down 6.4%, and what changed.
 - [How much can I borrow against commercial property?](https://lambtoncapital.com.au/guides/how-much-can-i-borrow-commercial-property): Loan-to-value caps by property type, a worked serviceability example in dollars, deposit and costs, home equity and super fund borrowing, for Australia.
+- [RBA holds the cash rate at 4.85%: what it means for commercial borrowers](https://lambtoncapital.com.au/guides/rba-cash-rate-december-2026): The RBA left the cash rate at 4.85% on 8 December 2026. What it means for business and commercial property loan repayments, with a worked example.
 - [What happens when a commercial facility expires?](https://lambtoncapital.com.au/guides/what-happens-when-a-commercial-facility-expires): What the lender does at expiry, a worked example of renewal costs in dollars, what you can do yourself, and when to get help, for Australia.
 
 ## Tools
