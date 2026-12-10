@@ -759,6 +759,9 @@ img, video, svg{ max-width:100%; }
   main section.section-how > .wrap,
   main section:has(.lender-grid) > .wrap,
   main section.tools-section:has(.tools-grid) > .wrap,
+  main section.section-border-top:not(#enquiry) > .wrap:is(.stack, .stack-lg),
+  main section > .wrap.max-680,
+  main .pref-source > .wrap,
   main section:has(.how-with-image) > .wrap{ max-width:calc(860px + 2*var(--gutter)); }
   .how-with-image{ flex-direction:row; }
   .how-with-image .how-image--natural{ flex:0 0 40%; }
