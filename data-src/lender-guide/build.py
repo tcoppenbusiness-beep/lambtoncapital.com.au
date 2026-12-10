@@ -314,7 +314,7 @@ def head_html(gtm, title, meta, canonical, css_prefix, ld):
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{css_prefix}css/site.css?v=20261210i">
+<link rel="stylesheet" href="{css_prefix}css/site.css?v=20261210j">
 {CSS}
 {ld}</head>
 """
