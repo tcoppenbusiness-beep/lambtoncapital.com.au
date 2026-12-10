@@ -206,7 +206,7 @@ def build_page(editions):
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261210d">
+<link rel="stylesheet" href="css/site.css?v=20261210e">
 <style>.lc-table td,.lc-table th{{vertical-align:top}} .lc-table td:nth-child(2),.lc-table td:nth-child(3),.lc-table td:nth-child(4){{font-variant-numeric:tabular-nums;white-space:nowrap}}</style>
 <script type="application/ld+json">
 {json.dumps(dataset, indent=1)}
