@@ -738,8 +738,8 @@ img, video, svg{ max-width:100%; }
   .how-with-image .how-image--natural img{ height:100%; min-height:100%; object-fit:cover; object-position:50% 40%; }
 }
 .how-with-image .how-steps{ gap:16px; }
-.how-card{ display:grid; grid-template-columns:52px 1fr; gap:4px 20px !important; align-items:start; text-align:left; padding:24px 28px; }
-.how-card .hr{ display:none; }
-.how-card .stat{ grid-row:1 / span 2; width:52px; height:52px; border-radius:50%; background:var(--surface-2); border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; font-size:24px; line-height:1; margin:0; }
-.how-card .h3{ margin:0; align-self:end; }
-.how-card .body{ margin:0; grid-column:2; }
+.how-card:not(.how-card--timeline){ display:grid; grid-template-columns:52px 1fr; gap:4px 20px !important; align-items:start; text-align:left; padding:24px 28px; }
+.how-card:not(.how-card--timeline) .hr{ display:none; }
+.how-card:not(.how-card--timeline) .stat{ grid-row:1 / span 2; width:52px; height:52px; border-radius:50%; background:var(--surface-2); border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; font-size:24px; line-height:1; margin:0; }
+.how-card:not(.how-card--timeline) .h3{ margin:0; align-self:end; }
+.how-card:not(.how-card--timeline) .body{ margin:0; grid-column:2; }
