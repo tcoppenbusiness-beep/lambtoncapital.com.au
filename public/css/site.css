@@ -746,3 +746,14 @@ img, video, svg{ max-width:100%; }
 /* 3-across layout (home, how-it-works): circle above the title, text full width */
 .grid-3 > .how-card:not(.how-card--timeline){ display:flex; flex-direction:column; align-items:flex-start; gap:12px !important; }
 .grid-3 > .how-card:not(.how-card--timeline) .h3{ align-self:flex-start; margin-top:4px; }
+
+/* One reading column, 10 Dec 2026 (Tom: blocks on desktop were different widths). Extends the 26 Nov 860px column to
+   the single-card tool block, the CTA strip and the How it works block, so every content section shares the same edges.
+   Still wide: hero, glance bar, fee bands, stat bands, the home page's multi-card tools grid, lender grid, enquiry form. */
+@media (min-width:901px){
+  main section.tools-section:not(:has(.tools-grid)) > .wrap,
+  main section.cta-strip > .wrap,
+  main section:has(.how-with-image) > .wrap{ max-width:calc(860px + 2*var(--gutter)); }
+  .how-with-image{ flex-direction:row; }
+  .how-with-image .how-image--natural{ flex:0 0 40%; }
+}
