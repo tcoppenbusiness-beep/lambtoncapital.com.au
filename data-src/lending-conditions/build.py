@@ -195,6 +195,7 @@ def build_page(editions):
 <link rel="canonical" href="{URL}">
 <link rel="alternate" type="application/atom+xml" title="Lambton Capital guides and data" href="/guides/feed.xml">
 <meta property="og:title" content="{e(title)}">
+<meta property="og:url" content="{URL}">
 <meta property="og:description" content="{e(ed['meta_description'])}">
 <meta property="og:image" content="https://lambtoncapital.com.au/img/og-lambton-capital.jpg">
 <meta property="og:image:width" content="1200">
@@ -205,7 +206,7 @@ def build_page(editions):
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261206">
+<link rel="stylesheet" href="css/site.css?v=20261210">
 <style>.lc-table td,.lc-table th{{vertical-align:top}} .lc-table td:nth-child(2),.lc-table td:nth-child(3),.lc-table td:nth-child(4){{font-variant-numeric:tabular-nums;white-space:nowrap}}</style>
 <script type="application/ld+json">
 {json.dumps(dataset, indent=1)}

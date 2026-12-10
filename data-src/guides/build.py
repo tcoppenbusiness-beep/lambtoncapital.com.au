@@ -80,6 +80,9 @@ def patch_nav_and_footer():
 
 def build_index(guides):
     gtm, body, footer = chrome()
+    breadcrumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Guides", "item": f"{SITE}/guides/"}]}
     cards = "".join(guide_card(g, "../", "h2") for g in sorted(guides, key=lambda g: g["updated"], reverse=True))
     data_cards = (
         '<article class="card card-flush"><img loading="lazy" decoding="async" width="1400" height="788" class="card-img" src="../img/home2.webp" srcset="../img/home2-480.webp 480w, ../img/home2-800.webp 800w, ../img/home2.webp 1400w" sizes="(min-width:901px) 400px, 100vw" alt="Industrial unit exterior"><div class="card-img-body"><p class="label">Quarterly data</p>'
@@ -108,6 +111,7 @@ def build_index(guides):
 <link rel="canonical" href="{SITE}/guides/">
 <link rel="alternate" type="application/atom+xml" title="Lambton Capital guides and data" href="/guides/feed.xml">
 <meta property="og:title" content="Commercial finance guides and data | Lambton Capital">
+<meta property="og:url" content="{SITE}/guides/">
 <meta property="og:description" content="Plain-English guides to commercial property and business finance in Australia, with worked examples, plus our quarterly lending data and deal notes.">
 <meta property="og:image" content="{SITE}/img/og-lambton-capital.jpg">
 <meta property="og:type" content="website">
@@ -115,9 +119,12 @@ def build_index(guides):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=20261206">
+<link rel="stylesheet" href="../css/site.css?v=20261210">
 <script type="application/ld+json">
 {json.dumps(collection, indent=1)}
+</script>
+<script type="application/ld+json">
+{json.dumps(breadcrumb, indent=1)}
 </script>
 </head>
 {body}
@@ -232,6 +239,7 @@ def build_page(m):
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/atom+xml" title="Lambton Capital guides and data" href="/guides/feed.xml">
 <meta property="og:title" content="{esc(m['title'])}">
+<meta property="og:url" content="{url}">
 <meta property="og:description" content="{esc(m['description'])}">
 <meta property="og:image" content="{SITE}/img/{m['card_image']['base'] + '.webp' if m.get('card_image') else 'og-lambton-capital.jpg'}">
 <meta property="og:type" content="article">
@@ -240,7 +248,7 @@ def build_page(m):
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=20261206">
+<link rel="stylesheet" href="../css/site.css?v=20261210">
 <style>.guide-hero-media{{max-width:var(--maxw);margin:8px auto 0;padding:0 var(--gutter)}} .guide-hero-media img{{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:50% 35%;border-radius:10px}} @media (max-width:767px){{.guide-hero-media img{{max-height:220px}}}} .section-photo .card .body,.section-photo .card .body-sm{{color:var(--ink-2)}} .section-photo .card .h3{{color:var(--ink)}} /* one centred reading column on desktop: text, tables, charts and CTAs share the same edges */ main .wrap.stack,main .guide-hero-media{{max-width:calc(860px + 2*var(--gutter))}} main .section-photo-inner{{max-width:860px;margin-left:auto;margin-right:auto}} main .wrap.stack .max-820{{max-width:none}}</style>
 <script type="application/ld+json">
 {json.dumps(article, indent=1)}
@@ -273,7 +281,7 @@ def build_page(m):
     </div>
   </section>
 
-{footer.replace('<script src="../js/form.js?v=20261206"></script>', '<div class="sticky-bar" id="stickyBar">\n  <a href="#enquiry" class="btn btn-primary btn-block" id="stickyCta">Get assessed</a>\n</div>\n\n<script src="../js/form.js?v=20261206"></script>')}"""
+{footer.replace('<script src="../js/form.js?v=20261210"></script>', '<div class="sticky-bar" id="stickyBar">\n  <a href="#enquiry" class="btn btn-primary btn-block" id="stickyCta">Get assessed</a>\n</div>\n\n<script src="../js/form.js?v=20261210"></script>')}"""
     (PUBLIC / "guides").mkdir(exist_ok=True)
     (PUBLIC / "guides" / f"{m['slug']}.html").write_text(page)
     return url
@@ -363,7 +371,8 @@ def update_sitemap(guides):
 
 def update_llms(guides):
     s = (PUBLIC / "llms.txt").read_text()
-    lines = "".join(f"- [{g['title']}]({SITE}/guides/{g['slug']}): {g['description']}\n" for g in guides)
+    lines = f"- [All guides and data]({SITE}/guides/): plain-English commercial finance guides with worked examples, plus quarterly lending data notes.\n"
+    lines += "".join(f"- [{g['title']}]({SITE}/guides/{g['slug']}): {g['description']}\n" for g in guides)
     section = f"## Guides\n{lines}\n"
     if "## Guides\n" in s:
         s = re.sub(r"## Guides\n.*?\n\n", section, s, flags=re.S)

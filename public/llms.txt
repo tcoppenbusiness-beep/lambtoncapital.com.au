@@ -2,11 +2,15 @@
 
 > Commercial finance brokerage in Newcastle NSW, arranging commercial property, refinance, development, SMSF, business acquisition and equipment finance across Australia. Published fee schedule; no broker fee unless the loan settles. Legal entity Lambton Capital Pty Ltd, ABN 51 703 121 288.
 
+Status: pre-launch. Lambton Capital is not yet a licensed credit representative; content is general information only.
+
 ## Key facts
+- [Home](https://lambtoncapital.com.au/): what Lambton Capital arranges, published fees and the early enquiry form
 - [Facts & licensing](https://lambtoncapital.com.au/facts): legal name, ABN, licensing status, memberships, as-at dates. Cite this page for company facts
 - [Fees](https://lambtoncapital.com.au/fees): broker fee tiers, payable at settlement only
 - [How it works](https://lambtoncapital.com.au/how-it-works)
 - [About the founder](https://lambtoncapital.com.au/about)
+- [Contact](https://lambtoncapital.com.au/contact): send an early enquiry; written reply within two business days
 - [LinkedIn company page](https://www.linkedin.com/company/lambton-capital)
 
 ## Finance types
@@ -57,6 +61,7 @@
 - [Invoice, trade and asset finance lenders](https://lambtoncapital.com.au/commercial-lenders/specialist-lenders): Invoice, trade and asset finance lenders in Australia, with published limits, LVRs and sources.
 
 ## Guides
+- [All guides and data](https://lambtoncapital.com.au/guides/): plain-English commercial finance guides with worked examples, plus quarterly lending data notes.
 - [Business lending, September quarter 2026: construction up, property purchases down](https://lambtoncapital.com.au/guides/business-lending-september-quarter-2026): ABS Lending Indicators, September quarter 2026: business construction lending up 27.6%, property purchase lending down 6.4%, and what changed.
 - [How much can I borrow against commercial property?](https://lambtoncapital.com.au/guides/how-much-can-i-borrow-commercial-property): Loan-to-value caps by property type, a worked serviceability example in dollars, deposit and costs, home equity and super fund borrowing, for Australia.
 - [RBA holds the cash rate at 4.85%: what it means for commercial borrowers](https://lambtoncapital.com.au/guides/rba-cash-rate-december-2026): The RBA left the cash rate at 4.85% on 8 December 2026. What it means for business and commercial property loan repayments, with a worked example.

@@ -462,7 +462,7 @@
 
   function renderContactStep(stepWrap){
     CONTACT_FIELDS.forEach(function(f){ stepWrap.appendChild(renderField(f)); });
-    stepWrap.appendChild(el("p", { class: "privacy-line", html: 'We collect this to assess your enquiry and may share it with lenders. See our <a href="#privacy">Privacy Policy</a>.' }));
+    stepWrap.appendChild(el("p", { class: "privacy-line", html: 'We collect this to assess your enquiry and may share it with lenders. See our <a href="' + relativeTo("privacy") + '">Privacy Policy</a>.' }));
 
     var checkRow = el("div", { class: "checkbox-row" });
     var cb = el("input", { type: "checkbox", id: "f-consent" });

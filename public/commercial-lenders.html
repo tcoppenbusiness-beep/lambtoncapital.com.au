@@ -16,6 +16,7 @@
 <meta name="description" content="Who lends what across Australian banks, non-banks and private credit, with published loan sizes and LVRs, each dated and sourced.">
 <link rel="canonical" href="https://lambtoncapital.com.au/commercial-lenders">
 <meta property="og:title" content="Commercial lenders in Australia: who lends what | Lambton Capital">
+<meta property="og:url" content="https://lambtoncapital.com.au/commercial-lenders">
 <meta property="og:description" content="Who lends what across Australian banks, non-banks and private credit, with published loan sizes and LVRs, each dated and sourced.">
 <meta property="og:image" content="https://lambtoncapital.com.au/img/og-lambton-capital.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +27,7 @@
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261206">
+<link rel="stylesheet" href="css/site.css?v=20261210">
 <style>
 .lg-wrap{min-width:0;max-width:100%}
 @media (min-width:1024px){.lg-wrap{width:min(1150px,calc(100vw - 64px));max-width:none;position:relative;left:50%;transform:translateX(-50%)}}
@@ -253,7 +254,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="about">About</a>
       </nav>
     </div>
-    <a href="#enquiry" class="btn btn-primary header-cta">Get a deal assessment</a>
+    <a href="#enquiry" class="btn btn-primary header-cta" data-cta="header">Get a deal assessment</a>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
       <svg width="20" height="20" viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -302,7 +303,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="how-it-works">How it works</a>
     <a href="about">About</a>
     <a href="contact">Contact</a>
-    <a href="#enquiry" class="btn btn-primary header-cta-mobile">Get a deal assessment</a>
+    <a href="#enquiry" class="btn btn-primary header-cta-mobile" data-cta="header">Get a deal assessment</a>
   </nav>
 </header>
 
@@ -329,6 +330,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="lg-note">Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Cite Lambton Capital, "Commercial lenders in Australia", 5 December 2026.</p>
         <p class="lg-note"><strong>Method:</strong> lenders' own websites and the APRA register, refreshed quarterly.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="wrap">
+      <div class="cta-strip-inner">
+        <div>
+          <p class="cta-strip-title">Not sure which lender type fits your deal?</p>
+          <p class="cta-strip-text">Tell us the deal and we'll tell you which lenders are likely to look at it. General information only, no obligation.</p>
+        </div>
+        <a href="#enquiry" class="btn btn-primary" data-cta="mid">Get a deal assessment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap stack">
       <div class="stack" style="gap:10px">
         <p class="label">Related loan pages</p>
         <ul class="lg-links"><li><a href="commercial-property-finance">Commercial property loans</a></li><li><a href="business-finance">Business loans</a></li><li><a href="commercial-bridging-loans">Commercial bridging loans</a></li><li><a href="development-finance">Property development finance</a></li><li><a href="construction-finance">Commercial construction loans</a></li><li><a href="invoice-finance">Invoice finance</a></li><li><a href="trade-finance">Trade finance</a></li><li><a href="asset-equipment-finance">Asset and equipment finance</a></li><li><a href="smsf-commercial-property-loans">SMSF commercial property loans</a></li><li><a href="low-doc-commercial-loans">Low doc commercial loans</a></li><li><a href="commercial-lending-conditions">Our quarterly lending conditions data</a></li></ul>
@@ -443,6 +461,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
-<script src="js/form.js?v=20261206"></script>
+<div class="sticky-bar" id="stickyBar">
+  <a href="#enquiry" class="btn btn-primary btn-block" id="stickyCta">Get assessed</a>
+</div>
+
+<script src="js/form.js?v=20261210"></script>
 </body>
 </html>

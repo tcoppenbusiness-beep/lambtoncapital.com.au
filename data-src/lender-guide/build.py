@@ -170,6 +170,25 @@ CSS = """<style>
 }
 </style>"""
 
+CTA_STRIP = """
+  <section class="cta-strip">
+    <div class="wrap">
+      <div class="cta-strip-inner">
+        <div>
+          <p class="cta-strip-title">Not sure which lender type fits your deal?</p>
+          <p class="cta-strip-text">Tell us the deal and we'll tell you which lenders are likely to look at it. General information only, no obligation.</p>
+        </div>
+        <a href="#enquiry" class="btn btn-primary" data-cta="mid">Get a deal assessment</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap stack">"""
+
+STICKY = '<div class="sticky-bar" id="stickyBar">\n  <a href="#enquiry" class="btn btn-primary btn-block" id="stickyCta">Get assessed</a>\n</div>\n\n'
+
+
 def human(iso):
     d = date.fromisoformat(iso)
     return f"{d.day} {d.strftime('%B %Y')}"
@@ -180,6 +199,12 @@ def chrome(depth):
     gtm = src[src.index("<!-- Google Tag Manager -->"):src.index("<!-- End Google Tag Manager -->") + len("<!-- End Google Tag Manager -->")]
     body = src[src.index(f'<body data-depth="{depth}">'):src.index("</header>") + len("</header>")]
     footer = src[src.index('<footer class="site-footer">'):]
+    if depth == 0:
+        # facts.html has no form, so its header CTAs point at the contact page; this hub has a form
+        body = re.sub(r'<a href="contact" class="btn btn-primary (header-cta(?:-mobile)?)">',
+                      r'<a href="#enquiry" class="btn btn-primary \1" data-cta="header">', body)
+        if 'id="stickyBar"' not in footer:
+            footer = footer.replace('<script src="js/form.js', STICKY + '<script src="js/form.js', 1)
     return gtm, body, footer
 
 
@@ -278,6 +303,7 @@ def head_html(gtm, title, meta, canonical, css_prefix, ld):
 <meta name="description" content="{e(meta)}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:title" content="{e(title)}">
+<meta property="og:url" content="{canonical}">
 <meta property="og:description" content="{e(meta)}">
 <meta property="og:image" content="{SITE}/img/og-lambton-capital.jpg">
 <meta property="og:image:width" content="1200">
@@ -288,7 +314,7 @@ def head_html(gtm, title, meta, canonical, css_prefix, ld):
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-serif-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{css_prefix}css/site.css?v=20261206">
+<link rel="stylesheet" href="{css_prefix}css/site.css?v=20261210">
 {CSS}
 {ld}</head>
 """
@@ -385,6 +411,9 @@ def build_hub(rows, updated):
         <p class="lg-note">Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Cite Lambton Capital, "Commercial lenders in Australia", {e(updated_h)}.</p>
         <p class="lg-note"><strong>Method:</strong> lenders' own websites and the APRA register, refreshed quarterly.</p>
       </div>
+    </div>
+  </section>
+""" + CTA_STRIP + f"""
       <div class="stack" style="gap:10px">
         <p class="label">Related loan pages</p>
         {links_ul(HUB_RELATED, "")}
@@ -429,6 +458,9 @@ def build_tier(rows, p, updated):
       <p class="lg-note">{e(COMPLIANCE)}<a href="mailto:{EMAIL}">{EMAIL}</a></p>
       {table(pr, caption)}
       {qa}
+    </div>
+  </section>
+""" + CTA_STRIP + f"""
       <div class="stack" style="gap:10px">
         <p class="label">Other lender types</p>
         {links_ul(others, "")}
