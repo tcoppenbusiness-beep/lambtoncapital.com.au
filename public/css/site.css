@@ -753,6 +753,7 @@ img, video, svg{ max-width:100%; }
 @media (min-width:901px){
   main section.tools-section:not(:has(.tools-grid)) > .wrap,
   main section.cta-strip > .wrap,
+  main section#faq > .wrap,
   main section:has(.how-with-image) > .wrap{ max-width:calc(860px + 2*var(--gutter)); }
   .how-with-image{ flex-direction:row; }
   .how-with-image .how-image--natural{ flex:0 0 40%; }
