@@ -730,3 +730,16 @@ img, video, svg{ max-width:100%; }
 .site-nav .nav-dd.nav-dd-sm{ position:relative; }
 .nav-dd-sm .nav-dd-menu{ left:0 !important; min-width:240px; padding:8px 0; }
 @media (min-width:1024px) and (max-width:1199px){ .nav-dd-sm .nav-dd-menu{ left:0 !important; } }
+
+/* How it works (image + 3 steps), 10 Dec 2026: photo fills the height of the steps; steps are compact rows with the number in a circle */
+.how-with-image .how-image--natural{ align-self:stretch; }
+@media (min-width:1024px){
+  .how-with-image .how-image--natural{ flex:0 0 46%; }
+  .how-with-image .how-image--natural img{ height:100%; min-height:100%; object-fit:cover; object-position:50% 40%; }
+}
+.how-with-image .how-steps{ gap:16px; }
+.how-with-image .how-card{ display:grid; grid-template-columns:52px 1fr; gap:4px 20px !important; align-items:start; text-align:left; padding:24px 28px; }
+.how-with-image .how-card .hr{ display:none; }
+.how-with-image .how-card .stat{ grid-row:1 / span 2; width:52px; height:52px; border-radius:50%; background:var(--surface-2); border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; font-size:24px; line-height:1; margin:0; }
+.how-with-image .how-card .h3{ margin:0; align-self:end; }
+.how-with-image .how-card .body{ margin:0; grid-column:2; }
