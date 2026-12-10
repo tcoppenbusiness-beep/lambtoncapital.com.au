@@ -203,7 +203,7 @@
     textField("mobile", "Mobile", "We'll call to confirm details before doing anything else.", { required: true, placeholder: "04xx xxx xxx" }),
     textField("email", "Email", "For your written summary and lender documents.", { required: true, placeholder: "name@example.com" }),
     textField("businessName", "Business name (optional)", "Only relevant if the finance is for a business or entity.", { required: false }),
-    tilesField("bestTime", "Best time to call", "So we don't chase you at a bad time.", ["Morning","Midday","After 5pm"]),
+    tilesField("bestTime", "Best time to call", "So we don't chase you at a bad time.", ["Morning","Midday","Afternoon","After 5pm"]),
     textField("notes", "Anything we should know?", "Optional: anything unusual about the deal that helps us prep.", { required: false })
   ];
 
@@ -374,7 +374,7 @@
     var wrap = el("div", { class: "question", id: "q-" + f.id });
     if (f.type === "tiles"){
       wrap.appendChild(el("span", { class: "qlabel", text: f.label }));
-      var group = el("div", { class: "tile-group", role: "radiogroup", "aria-label": f.label });
+      var group = el("div", { class: "tile-group", role: "radiogroup", "aria-label": f.label, "data-cols": String(f.options.length) });
       f.options.forEach(function(opt){
         var current = state.answers[f.id];
         var checked = f.multi ? (Array.isArray(current) && current.indexOf(opt) > -1) : (current === opt);

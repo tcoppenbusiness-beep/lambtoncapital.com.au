@@ -120,6 +120,10 @@ h1,h2{ font-family:var(--serif); margin:0; }
 @media (min-width:900px){
   .tile-group, .tile-group[data-cols="5"]{ grid-template-columns:repeat(3, minmax(0,1fr)); }
 }
+/* 4 options (e.g. best time to call): 2 x 2 rather than 3 + 1 */
+@media (min-width:900px){
+  .tile-group[data-cols="4"]{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+}
 
 /* hero step-1 tiles: narrower column, so fewer tiles per row */
 .hero-copy .tile-group{ grid-template-columns:1fr; }
