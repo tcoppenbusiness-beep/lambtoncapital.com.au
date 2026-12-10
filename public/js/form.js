@@ -277,8 +277,17 @@
     if (!container) return;
     container.innerHTML = "";
     var labelText = container.getAttribute("data-label") || "What is the finance for?";
-    var group = el("div", { class: "tile-group", role: "radiogroup", "aria-label": labelText });
-    heroTileOptions(container).forEach(function(opt){
+    var opts = heroTileOptions(container);
+    var hasLinks = opts.some(function(o){ return !!o.href; });
+    var group = el("div", { class: "tile-group", role: hasLinks ? "group" : "radiogroup", "aria-label": labelText });
+    opts.forEach(function(opt){
+      if (opt.href){
+        var link = el("a", { class: "tile tile-link", href: opt.href, "data-cta": "hero-tile" }, [el("span", {}, [document.createTextNode(opt.label)])]);
+        var lic = tileIcon(opt.branch); if (lic) link.insertBefore(lic, link.firstChild);
+        link.addEventListener("click", function(){ track("hero_tile_link", { label: opt.label, href: opt.href, page_path: pagePath() }); });
+        group.appendChild(link);
+        return;
+      }
       var custom = opt.label !== opt.branch;
       var checked = custom ? (state.heroChoice === opt.label && state.branch === opt.branch) : (state.branch === opt.branch);
       var btn = makeTileButton(opt.label, checked, function(){ selectBranch(opt.branch, opt.answers, opt.label); });
