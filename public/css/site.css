@@ -743,3 +743,6 @@ img, video, svg{ max-width:100%; }
 .how-card:not(.how-card--timeline) .stat{ grid-row:1 / span 2; width:52px; height:52px; border-radius:50%; background:var(--surface-2); border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; font-size:24px; line-height:1; margin:0; }
 .how-card:not(.how-card--timeline) .h3{ margin:0; align-self:end; }
 .how-card:not(.how-card--timeline) .body{ margin:0; grid-column:2; }
+/* 3-across layout (home, how-it-works): circle above the title, text full width */
+.grid-3 > .how-card:not(.how-card--timeline){ display:flex; flex-direction:column; align-items:flex-start; gap:12px !important; }
+.grid-3 > .how-card:not(.how-card--timeline) .h3{ align-self:flex-start; margin-top:4px; }
