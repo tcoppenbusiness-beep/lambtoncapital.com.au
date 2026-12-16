@@ -1,0 +1,59 @@
+{
+  "title": "Commercial loan interest rates explained",
+  "description": "Average Australian commercial and business loan rates for October 2026 from the RBA, how lenders set them, and what half a point costs in dollars.",
+  "seo_title": "Commercial loan interest rates explained (2026) | Lambton Capital",
+  "published": "2026-12-16",
+  "updated": "2026-12-16",
+  "updated_human": "16 December 2026",
+  "keywords": [
+    "commercial loan interest rates",
+    "business loan interest rates Australia",
+    "commercial property loan rates",
+    "small business lending rates",
+    "RBA F7",
+    "Australia"
+  ],
+  "related_from": [
+    "business-finance.html",
+    "commercial-lending-conditions.html",
+    "tools/commercial-loan-calculator.html"
+  ],
+  "faq": [
+    {
+      "q": "What is a normal interest rate on a commercial loan in Australia?",
+      "a": "In October 2026 small businesses paid an average 7.63% a year on existing variable-rate loans and 7.29% on new ones, according to RBA table F7. Large businesses paid about 6%. These are averages across all lenders, not quotes."
+    },
+    {
+      "q": "Why do small businesses pay higher interest rates than large businesses?",
+      "a": "Lenders price for risk and cost, and both are higher per dollar on smaller loans. In October 2026 the gap on existing variable loans was 1.64 points (7.63% against 5.99%), or $16,400 a year for every $1,000,000 borrowed."
+    },
+    {
+      "q": "Is a business loan cheaper if my home is the security?",
+      "a": "Usually. Small business loans secured by residential property averaged 7.25% in October 2026, against 7.63% for all small business loans. The trade-off is that the lender can go after your home if the business can't pay."
+    },
+    {
+      "q": "Does half a point make a difference on a commercial loan?",
+      "a": "Yes. On a $1,500,000 interest-only loan, 0.5 points is $7,500 a year, or $22,500 over a three-year term."
+    }
+  ],
+  "card_image": {
+    "base": "business",
+    "variants": [
+      480,
+      800
+    ],
+    "width": 1400,
+    "height": 787,
+    "alt": "Business owner working on a laptop in a warehouse"
+  },
+  "hero_image": {
+    "base": "bg/brick-commercial-building-car-park",
+    "variants": [
+      800,
+      1600
+    ],
+    "width": 1400,
+    "height": 933,
+    "alt": "Two-storey brick commercial building on a street corner"
+  }
+}
