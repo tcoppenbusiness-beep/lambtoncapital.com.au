@@ -156,7 +156,8 @@
         ]},
         { title: "Security and tax position", fields: [
           tilesField("security", "Security available (an asset to back the loan)", "Loans secured against an asset are usually cheaper and faster to arrange.", ["Yes, commercial","Yes, residential","No"]),
-          tilesField("atoArrears", "Any overdue tax debt with the ATO (Australian Taxation Office)?", "This must be disclosed early. It doesn't rule you out, but it narrows the lenders who can help.", ["No","Yes, on a plan","Yes, not yet arranged","Prefer to discuss"])
+          tilesField("atoArrears", "Any overdue tax debt with the ATO (Australian Taxation Office)?", "This must be disclosed early. It doesn't rule you out, but it narrows the lenders who can help.", ["No","Yes, on a plan","Yes, not yet arranged","Prefer to discuss"]),
+          tilesField("deadline", "Is there a deadline?", "A tax office notice or a settlement date changes which lenders can move in time.", ["Inside 3 weeks","1 to 3 months","No fixed date"])
         ]}
       ]
     },
@@ -549,8 +550,8 @@
     else if (has("$1m–$2.5m") || has("$1m–$3m") || has("$2m–$5m")) score += 20;
     else if (has("$500k–$1m") || has("Under $1m")) score += 10;
 
-    if (has("Contract exchanged") || has("Contract signed") || has("Within 3 months")) score += 30;
-    else if (has("Offer made") || has("Heads of agreement signed") || has("3–6 months")) score += 20;
+    if (has("Contract exchanged") || has("Contract signed") || has("Within 3 months") || has("Inside 3 weeks")) score += 30;
+    else if (has("Offer made") || has("Heads of agreement signed") || has("3–6 months") || has("1 to 3 months")) score += 20;
 
     if (has("30–40%") || has("Over 40%") || has("Owner-occupied") || has("30–50%") || has("Over 50%")) score += 10;
 
@@ -568,7 +569,17 @@
       var order = ["A-HOT","B-QUAL","C-NURTURE","D-REDIRECT"];
       if (order.indexOf(tier) < order.indexOf("C-NURTURE")) tier = "C-NURTURE";
     }
-    return { score: score, tier: tier, specialist: specialist };
+    var urgent = a.deadline === "Inside 3 weeks";
+    var fd = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(a.financeDate || ""));
+    if (fd && a.stage === "Contract exchanged"){
+      var due = new Date(+fd[1], +fd[2] - 1, +fd[3]);
+      if (due.getMonth() === +fd[2] - 1 && due.getDate() === +fd[3]){
+        var now = new Date();
+        var days = Math.round((due - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+        if (days >= 0 && days <= 21) urgent = true;
+      }
+    }
+    return { score: score, tier: tier, specialist: specialist, urgent: urgent };
   }
 
   function buildSubject(scoring){
@@ -584,6 +595,7 @@
     parts.push(pagePath());
     var subject = parts.join(" · ");
     if (scoring.specialist) subject += " · SPECIALIST";
+    if (scoring.urgent) subject += " · URGENT";
     return subject;
   }
 
@@ -599,7 +611,7 @@
       utm_campaign: getQueryParam("utm_campaign"), utm_term: getQueryParam("utm_term"),
       gclid: getQueryParam("gclid"),
       referrer: (typeof document !== "undefined" ? document.referrer : ""),
-      score: scoring.score, tier: scoring.tier, specialist: scoring.specialist,
+      score: scoring.score, tier: scoring.tier, specialist: scoring.specialist, urgent: scoring.urgent,
       timestamp: new Date().toISOString(), form_version: "1.0"
     };
   }
@@ -623,7 +635,7 @@
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
     }).then(function(res){
       if (!res.ok) throw new Error("Network response was not ok");
-      track("generate_lead", { form_name: "enquiry", branch: state.branch, tier: scoring.tier, score: scoring.score, page_path: pagePath() });
+      track("generate_lead", { form_name: "enquiry", branch: state.branch, tier: scoring.tier, score: scoring.score, urgent: scoring.urgent, page_path: pagePath() });
       showThankYou(payload);
     }).catch(function(err){
       console.log("[submit:error]", err);
@@ -646,7 +658,10 @@
     ty.style.display = "block";
     ty.innerHTML = "";
     ty.appendChild(el("h2", { class: "h2", text: "Your enquiry is in." }));
-    ty.appendChild(el("p", { class: "lead", text: "Thanks. We'll reply in writing within two business days. Deal assessments open once our lender panel is confirmed, and early enquiries are contacted first." }));
+    var thanksText = payload && payload.urgent
+      ? "Thanks. You've told us there's a deadline inside 3 weeks, so we'll call you back the same business day if your enquiry reached us before 3pm Sydney time, or the next business morning if it came in later. Our lender panel is still being confirmed. On that call we'll tell you plainly whether we can act in time, and who else to speak to if we can't."
+      : "Thanks. We'll reply in writing within two business days. Deal assessments open once our lender panel is confirmed, and early enquiries are contacted first.";
+    ty.appendChild(el("p", { class: "lead", text: thanksText }));
     var actions = el("div", { class: "thankyou-actions" });
     if (BOOKING_URL.indexOf("REPLACE-ME") === -1){
     var bookBtn = el("a", { class: "btn btn-primary", href: BOOKING_URL, target: "_blank", rel: "noopener noreferrer", text: "Book a 20-minute discovery call" });
