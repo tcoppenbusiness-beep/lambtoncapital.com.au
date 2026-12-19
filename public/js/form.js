@@ -60,7 +60,8 @@
     "Working capital or debt restructure": "D",
     "Development or construction": "E",
     "Equipment or vehicles": "F",
-    "Something else": "G"
+    "Something else": "G",
+    "Referral partner": "H"
   };
 
   function tilesField(id, label, why, options, opts){
@@ -196,6 +197,20 @@
     G: {
       name: "Something else", totalSteps: 3,
       steps: [ { title: "Tell us more", fields: [ textareaField("freeText", "Tell us in a sentence", "So we can point you to the right person straight away.", { required: true }) ] } ]
+    },
+    H: {
+      name: "Referral partner",
+      totalSteps: 4,
+      steps: [
+        { title: "About you", fields: [
+          tilesField("profession", "What do you do?", "So we answer in the right language and know what your clients usually need.", ["Accountant","Financial adviser","Commercial agent","Business broker","Buyer's agent","Insurance broker","Developer or builder","Something else"]),
+          textField("firmName", "Firm or business name", "So we know who we're partnering with.", { required: true })
+        ]},
+        { title: "Your referrals", fields: [
+          tilesField("referralStage", "Where are you up to?", "Tells us whether to send the agreement first or talk through a live deal.", ["I have a client in mind now","Setting things up for later","Just exploring"]),
+          tilesField("referralVolume", "Roughly how many clients a year might need commercial finance?", "Helps us size the arrangement. A rough number is fine.", ["1 to 2","3 to 5","6 or more","Not sure"])
+        ]}
+      ]
     }
   };
 
@@ -249,6 +264,7 @@
     "Working capital or debt restructure": '<path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6M17 7h3v3"/>',
     "Development or construction": '<path d="M3 21h18M6 21V10l6-3 6 3v11M14 21v-4M10 21v-4M3 10h3M12 3v4M9 5l3-2 3 2"/>',
     "Equipment or vehicles": '<path d="M3 16V9h9l3-4h3l2 4h1v7M3 16h18M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',
+    "Referral partner": '<path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20v-1a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v1M17 11a2.5 2.5 0 1 0 0-5M17 14a4 4 0 0 1 4 4v2"/>',
     "Something else": '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/>'
   };
   function tileIcon(label){
@@ -327,10 +343,14 @@
     if (state.submitted) return;
 
     if (!state.branch){
+      var enq = document.getElementById("enquiry");
+      var introTitle = (enq && enq.getAttribute("data-form-title")) || "What is the finance for?";
+      var introTiles = enq && enq.getAttribute("data-form-tiles");
       var intro = el("div", { class: "form-step" });
       intro.appendChild(el("div", { class: "form-progress", text: "Step 1 of 5" }));
-      intro.appendChild(el("h2", { class: "form-title", text: "What is the finance for?" }));
-      var tileWrap = el("div", { "data-hero-tiles": "" });
+      intro.appendChild(el("h2", { class: "form-title", text: introTitle }));
+      var tileWrap = el("div", { "data-hero-tiles": "", "data-label": introTitle });
+      if (introTiles) tileWrap.setAttribute("data-tile-options", introTiles);
       intro.appendChild(tileWrap);
       renderHeroTilesInto(tileWrap);
       intro.appendChild(el("p", { class: "why-note", text: "This tells us which questions actually matter for your deal." }));
@@ -538,6 +558,7 @@
 
   /* ---------- SCORING ---------- */
   function computeScore(){
+    if (state.branch === "Referral partner") return { score: 0, tier: "REFERRER", specialist: false, urgent: false };
     var score = 0, specialist = false, a = state.answers, allValues = [];
     for (var k in a){
       if (Array.isArray(a[k])) allValues = allValues.concat(a[k]);
@@ -592,6 +613,7 @@
     else if (a.facilitySize) parts.push(a.facilitySize);
     if (a.stage) parts.push(a.stage);
     else if (a.expiry) parts.push(a.expiry);
+    if (a.profession) parts.push(a.profession);
     parts.push(pagePath());
     var subject = parts.join(" · ");
     if (scoring.specialist) subject += " · SPECIALIST";
@@ -658,7 +680,9 @@
     ty.style.display = "block";
     ty.innerHTML = "";
     ty.appendChild(el("h2", { class: "h2", text: "Your enquiry is in." }));
-    var thanksText = payload && payload.urgent
+    var thanksText = payload && payload.branch === "Referral partner"
+      ? "Thanks. We'll be in touch within two business days with the referral agreement and a one-page note you can give a client. Our lender accreditations are still in progress, and we'll tell you what stage we're at before you send us anyone's details."
+      : payload && payload.urgent
       ? "Thanks. You've told us there's a deadline inside 3 weeks, so we'll call you back the same business day if your enquiry reached us before 3pm Sydney time, or the next business morning if it came in later. Our lender panel is still being confirmed. On that call we'll tell you plainly whether we can act in time, and who else to speak to if we can't."
       : "Thanks. We'll reply in writing within two business days. Deal assessments open once our lender panel is confirmed, and early enquiries are contacted first.";
     ty.appendChild(el("p", { class: "lead", text: thanksText }));
