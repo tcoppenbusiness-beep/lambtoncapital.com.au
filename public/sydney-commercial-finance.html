@@ -82,6 +82,18 @@
  ]
 }
 </script>
+<style>
+.fin-card{ display:flex; flex-direction:column; gap:12px; }
+.fin-card .fin-lead{ font-size:16px; line-height:1.5; color:var(--ink); margin:0; }
+.fin-card ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+.fin-card li{ position:relative; padding-left:16px; font-size:15px; line-height:1.45; color:var(--ink-2); }
+.fin-card li::before{ content:""; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:2px; background:var(--amber); }
+.fin-card .btn{ margin-top:auto; width:100%; justify-content:center; font-weight:600; font-size:15px; white-space:normal; padding:12px 14px; text-align:center; background:var(--harbour-2); border-color:var(--harbour-2); color:#fff; }
+.fin-card .btn:hover{ background:var(--harbour); border-color:var(--harbour); color:#fff; text-decoration:none; }
+.fin-card .fin-also{ font-size:14px; color:var(--ink-2); margin:0; }
+.fin-more{ font-size:15px; color:var(--ink-2); }
+.fin-more a{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+</style>
 </head>
 <body data-depth="0">
 <!-- Google Tag Manager (noscript) -->
@@ -256,31 +268,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="stack">
         <p class="eyebrow">Finance by what you need</p>
         <h2 class="h2">What finance are you looking for in Sydney?</h2>
-        <p class="answer-first max-820">Sydney deals cover far more than property. We arrange five kinds of commercial finance here, and a Wetherill Park warehouse goes to a different lender than a Parramatta business purchase.</p>
+        <p class="answer-first max-820">We arrange five kinds of commercial finance across Sydney, and a Wetherill Park warehouse goes to a different lender than a Parramatta business purchase.</p>
       </div>
       <div class="grid-3">
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Commercial loans in Sydney</h3>
-          <p class="body-sm">Most commercial loans in Sydney are secured against the property itself. Our Wetherill Park warehouse example is structured at 65% LVR (loan-to-value ratio) with a mid-tier bank, with duty and legal costs paid from the buyer's own funds. The lender values the property, then tests whether rent or trading income covers the repayments. See <a href="commercial-property-finance">commercial property loans</a>.</p>
+          <p class="fin-lead">Secured against the property you're buying or own.</p>
+          <ul><li>Lenders price by precinct, not by city</li><li>Wetherill Park example: 65% LVR (loan-to-value ratio), mid-tier bank</li><li>Duty and legal costs come from your own funds</li></ul>
+          <a class="btn btn-secondary" href="commercial-property-finance">Property loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Business loans in Sydney</h3>
-          <p class="body-sm">Buying a business is mostly a goodwill purchase, which gives a lender little to claim. In our Parramatta example the seller defers 15% of the price (vendor finance) and a non-bank lender funds the rest. For term loans, overdrafts and working capital, see <a href="business-finance">business loans and finance</a>.</p>
+          <p class="fin-lead">Funds the business rather than a building.</p>
+          <ul><li>Buying a business is mostly goodwill, so lenders hold back</li><li>Parramatta example: seller defers 15% (vendor finance)</li><li>Term loans, overdrafts and working capital</li></ul>
+          <a class="btn btn-secondary" href="business-finance">Business loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Construction loans in Sydney</h3>
-          <p class="body-sm">A construction loan is paid out in stages, each one checked by a quantity surveyor (a building cost specialist). Lenders are more cautious on land with no sales history, such as parts of the Aerotropolis edge. Buying the site first? That's a <a href="development-land-finance">development site loan</a>. For the build, see <a href="construction-finance">commercial construction loans</a>.</p>
+          <p class="fin-lead">Paid out in stages as the build goes up.</p>
+          <ul><li>Each stage checked by a quantity surveyor (a building cost specialist)</li><li>Lenders are cautious on land with no sales history</li><li>Including parts of the Aerotropolis edge</li></ul>
+          <p class="fin-also">Buying the site first? See <a href="development-land-finance">development site loans</a>.</p>
+          <a class="btn btn-secondary" href="construction-finance">Construction loans →</a>
         </article>
-        <article class="card stack">
-          <h3 class="h3">Equipment and asset finance in Sydney</h3>
-          <p class="body-sm">Vehicles, machinery and fit-outs are usually funded with a chattel mortgage (a loan where you own the asset from day one). It's secured against the asset, so it doesn't touch the property loan. See <a href="asset-equipment-finance">asset finance and equipment finance</a>.</p>
+        <article class="card fin-card">
+          <h3 class="h3">Equipment finance in Sydney</h3>
+          <p class="fin-lead">Secured against the asset, not your property.</p>
+          <ul><li>Vehicles, machinery and fit-outs</li><li>Usually a chattel mortgage (you own the asset from day one)</li><li>Keeps your property loan separate</li></ul>
+          <a class="btn btn-secondary" href="asset-equipment-finance">Equipment finance →</a>
         </article>
-        <article class="card stack">
-          <h3 class="h3">Refinancing a commercial loan in Sydney</h3>
-          <p class="body-sm">With Parramatta office vacancy at 23.5%, expect more questions about the lease and the tenant when you refinance there than in the CBD. Start well before the facility expires. A new valuation and credit approval take weeks. See <a href="commercial-refinance">commercial property loan refinance</a>.</p>
+        <article class="card fin-card">
+          <h3 class="h3">Refinancing in Sydney</h3>
+          <p class="fin-lead">Moves your loan to a lender that suits the deal now.</p>
+          <ul><li>Parramatta office vacancy is 23.5%, so expect lease questions</li><li>Start well before the facility expires</li><li>Valuation and approval take weeks</li></ul>
+          <a class="btn btn-secondary" href="commercial-refinance">Refinance options →</a>
         </article>
       </div>
-      <p class="body max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
+      <p class="fin-more max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
     </div>
   </section>
 

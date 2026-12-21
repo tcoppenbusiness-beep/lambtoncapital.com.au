@@ -82,6 +82,18 @@
  ]
 }
 </script>
+<style>
+.fin-card{ display:flex; flex-direction:column; gap:12px; }
+.fin-card .fin-lead{ font-size:16px; line-height:1.5; color:var(--ink); margin:0; }
+.fin-card ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+.fin-card li{ position:relative; padding-left:16px; font-size:15px; line-height:1.45; color:var(--ink-2); }
+.fin-card li::before{ content:""; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:2px; background:var(--amber); }
+.fin-card .btn{ margin-top:auto; width:100%; justify-content:center; font-weight:600; font-size:15px; white-space:normal; padding:12px 14px; text-align:center; background:var(--harbour-2); border-color:var(--harbour-2); color:#fff; }
+.fin-card .btn:hover{ background:var(--harbour); border-color:var(--harbour); color:#fff; text-decoration:none; }
+.fin-card .fin-also{ font-size:14px; color:var(--ink-2); margin:0; }
+.fin-more{ font-size:15px; color:var(--ink-2); }
+.fin-more a{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+</style>
 </head>
 <body data-depth="0">
 <!-- Google Tag Manager (noscript) -->
@@ -256,31 +268,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="stack">
         <p class="eyebrow">Finance by what you need</p>
         <h2 class="h2">What finance are you looking for in Brisbane?</h2>
-        <p class="answer-first max-820">We arrange five kinds of commercial finance across Brisbane and south-east Queensland. A Murarrie warehouse and a pair of tipper trucks at Wacol are assessed in completely different ways.</p>
+        <p class="answer-first max-820">We arrange five kinds of commercial finance across Brisbane and south-east Queensland, and a Murarrie warehouse and two Wacol tipper trucks are assessed in completely different ways.</p>
       </div>
       <div class="grid-3">
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Commercial loans in Brisbane</h3>
-          <p class="body-sm">Most Brisbane commercial loans are secured against the property. In our Murarrie example a furniture importer buys the warehouse it rents, at 65% LVR (loan-to-value ratio) over 25 years with a mid-tier bank. The lender checked the business could carry repayments above its old rent. See <a href="commercial-property-finance">commercial property loans</a>.</p>
+          <p class="fin-lead">Secured against the property you're buying or own.</p>
+          <ul><li>Murarrie example: 65% LVR (loan-to-value ratio) over 25 years</li><li>Mid-tier bank lender</li><li>Lender checked repayments against the old rent</li></ul>
+          <a class="btn btn-secondary" href="commercial-property-finance">Property loans →</a>
         </article>
-        <article class="card stack">
-          <h3 class="h3">Business loans and working capital in Brisbane</h3>
-          <p class="body-sm">A business loan funds the business itself: stock, wages through a slow quarter, or buying another business. Lenders want two years of financials and ask what security sits behind it. See <a href="business-finance">business loans and finance</a>, or <a href="working-capital-finance">working capital finance</a> for short-term cash flow.</p>
+        <article class="card fin-card">
+          <h3 class="h3">Business loans in Brisbane</h3>
+          <p class="fin-lead">Funds the business rather than a building.</p>
+          <ul><li>Stock, wages through a slow quarter, buying a business</li><li>Lenders want two years of financials</li><li>Short-term cash flow? See <a href="working-capital-finance">working capital finance</a></li></ul>
+          <a class="btn btn-secondary" href="business-finance">Business loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Construction loans in Brisbane</h3>
-          <p class="body-sm">Construction finance is paid in stages as the build goes up, each checked by a quantity surveyor (a building cost specialist). It suits an owner building their own premises or a small industrial strata project. Buying the land first? That's a <a href="development-land-finance">development site loan</a>. For the build, see <a href="construction-finance">commercial construction loans</a>.</p>
+          <p class="fin-lead">Paid out in stages as the build goes up.</p>
+          <ul><li>Each stage checked by a quantity surveyor (a building cost specialist)</li><li>Suits owners building their own premises</li><li>Or a small industrial strata project</li></ul>
+          <p class="fin-also">Buying the site first? See <a href="development-land-finance">development site loans</a>.</p>
+          <a class="btn btn-secondary" href="construction-finance">Construction loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Equipment and truck finance in Brisbane</h3>
-          <p class="body-sm">Our Wacol example adds two tipper trucks with a chattel mortgage (a loan secured by the trucks) over five years with a balloon, kept separate from the business's property loan. See <a href="asset-equipment-finance">asset finance and equipment finance</a>.</p>
+          <p class="fin-lead">Secured against the asset, not your property.</p>
+          <ul><li>Wacol example: two tipper trucks</li><li>Chattel mortgage over five years with a balloon</li><li>Kept separate from the property loan</li></ul>
+          <a class="btn btn-secondary" href="asset-equipment-finance">Equipment finance →</a>
         </article>
-        <article class="card stack">
-          <h3 class="h3">Refinancing a commercial loan in south-east Queensland</h3>
-          <p class="body-sm">From Brisbane to the Sunshine Coast, a refinance moves your loan to a lender that suits the deal now, often when a facility is close to expiry or a bank has changed its terms. Start early. A new valuation alone can take a few weeks. See <a href="commercial-refinance">commercial property loan refinance</a>.</p>
+        <article class="card fin-card">
+          <h3 class="h3">Refinancing in south-east Queensland</h3>
+          <p class="fin-lead">Moves your loan to a lender that suits the deal now.</p>
+          <ul><li>From Brisbane to the Sunshine Coast</li><li>Facility close to expiry or terms changed by the bank</li><li>Start early: a valuation alone takes weeks</li></ul>
+          <a class="btn btn-secondary" href="commercial-refinance">Refinance options →</a>
         </article>
       </div>
-      <p class="body max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
+      <p class="fin-more max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
     </div>
   </section>
 

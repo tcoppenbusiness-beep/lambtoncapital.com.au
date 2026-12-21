@@ -77,6 +77,18 @@
  ]
 }
 </script>
+<style>
+.fin-card{ display:flex; flex-direction:column; gap:12px; }
+.fin-card .fin-lead{ font-size:16px; line-height:1.5; color:var(--ink); margin:0; }
+.fin-card ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+.fin-card li{ position:relative; padding-left:16px; font-size:15px; line-height:1.45; color:var(--ink-2); }
+.fin-card li::before{ content:""; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:2px; background:var(--amber); }
+.fin-card .btn{ margin-top:auto; width:100%; justify-content:center; font-weight:600; font-size:15px; white-space:normal; padding:12px 14px; text-align:center; background:var(--harbour-2); border-color:var(--harbour-2); color:#fff; }
+.fin-card .btn:hover{ background:var(--harbour); border-color:var(--harbour); color:#fff; text-decoration:none; }
+.fin-card .fin-also{ font-size:14px; color:var(--ink-2); margin:0; }
+.fin-more{ font-size:15px; color:var(--ink-2); }
+.fin-more a{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+</style>
 </head>
 <body data-depth="0">
 <!-- Google Tag Manager (noscript) -->
@@ -251,31 +263,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="stack">
         <p class="eyebrow">Finance by what you need</p>
         <h2 class="h2">What finance are you looking for in Melbourne?</h2>
-        <p class="answer-first max-820">We arrange five kinds of commercial finance for Melbourne businesses and investors. A Dandenong South warehouse and a Laverton North truck fleet go to very different lenders.</p>
+        <p class="answer-first max-820">We arrange five kinds of commercial finance for Melbourne businesses and investors, and a Dandenong South warehouse and a Laverton North truck fleet go to very different lenders.</p>
       </div>
       <div class="grid-3">
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Commercial loans in Melbourne</h3>
-          <p class="body-sm">Most Melbourne commercial loans are secured against the property. Our Dandenong South example is structured at 65% LVR (loan-to-value ratio) with a mid-tier bank, with duty and costs paid from the owner's cash so working capital stays free. See <a href="commercial-property-finance">commercial property loans</a>.</p>
+          <p class="fin-lead">Secured against the property you're buying or own.</p>
+          <ul><li>Warehouses, offices, shops and medical suites</li><li>Dandenong South example: 65% LVR (loan-to-value ratio), mid-tier bank</li><li>Costs paid from cash to keep working capital free</li></ul>
+          <a class="btn btn-secondary" href="commercial-property-finance">Property loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Business loans in Melbourne</h3>
-          <p class="body-sm">A business loan funds the business, not a building: working capital, buying a business or clearing existing debt. Lenders want two years of financials and will ask what security sits behind the loan. Without property, expect a smaller limit and a higher rate. See <a href="business-finance">business loans and finance</a>.</p>
+          <p class="fin-lead">Funds the business rather than a building.</p>
+          <ul><li>Working capital, buying a business, clearing debt</li><li>Lenders want two years of financials</li><li>No property security means a smaller limit and higher rate</li></ul>
+          <a class="btn btn-secondary" href="business-finance">Business loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Construction loans in Melbourne</h3>
-          <p class="body-sm">Construction finance is drawn in stages as the build goes up, each checked by a quantity surveyor (a building cost specialist). It suits an owner building their own premises or a small industrial strata project in the north or west. Still buying the site? That's a <a href="development-land-finance">development site loan</a> first. For the build, see <a href="construction-finance">commercial construction loans</a>.</p>
+          <p class="fin-lead">Paid out in stages as the build goes up.</p>
+          <ul><li>Each stage checked by a quantity surveyor (a building cost specialist)</li><li>Suits owners building their own premises</li><li>Or a small industrial strata project in the north or west</li></ul>
+          <p class="fin-also">Buying the site first? See <a href="development-land-finance">development site loans</a>.</p>
+          <a class="btn btn-secondary" href="construction-finance">Construction loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Truck and equipment finance in Melbourne</h3>
-          <p class="body-sm">Our Laverton North example replaces four prime movers with a chattel mortgage (a loan secured against the trucks) and a 20% balloon, through a non-bank lender. Two years of trading was enough because the contract income was strong. See <a href="asset-equipment-finance">asset finance and equipment finance</a>.</p>
+          <p class="fin-lead">Secured against the asset, not your property.</p>
+          <ul><li>Laverton North example: four prime movers</li><li>Chattel mortgage with a 20% balloon, non-bank lender</li><li>Two years of trading was enough with strong contracts</li></ul>
+          <a class="btn btn-secondary" href="asset-equipment-finance">Equipment finance →</a>
         </article>
-        <article class="card stack">
-          <h3 class="h3">Refinancing a commercial loan in Melbourne</h3>
-          <p class="body-sm">The CBD is the weak spot in Melbourne offices, so a CBD office refinance gets close questions on the lease and vacancy. Industrial is usually simpler. Start well before the facility expires. See <a href="commercial-refinance">commercial property loan refinance</a>.</p>
+        <article class="card fin-card">
+          <h3 class="h3">Refinancing in Melbourne</h3>
+          <p class="fin-lead">Moves your loan to a lender that suits the deal now.</p>
+          <ul><li>CBD offices get close questions on lease and vacancy</li><li>Industrial refinances are usually simpler</li><li>Start well before the facility expires</li></ul>
+          <a class="btn btn-secondary" href="commercial-refinance">Refinance options →</a>
         </article>
       </div>
-      <p class="body max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
+      <p class="fin-more max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
     </div>
   </section>
 

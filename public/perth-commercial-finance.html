@@ -82,6 +82,18 @@
  ]
 }
 </script>
+<style>
+.fin-card{ display:flex; flex-direction:column; gap:12px; }
+.fin-card .fin-lead{ font-size:16px; line-height:1.5; color:var(--ink); margin:0; }
+.fin-card ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; }
+.fin-card li{ position:relative; padding-left:16px; font-size:15px; line-height:1.45; color:var(--ink-2); }
+.fin-card li::before{ content:""; position:absolute; left:0; top:8px; width:6px; height:6px; border-radius:2px; background:var(--amber); }
+.fin-card .btn{ margin-top:auto; width:100%; justify-content:center; font-weight:600; font-size:15px; white-space:normal; padding:12px 14px; text-align:center; background:var(--harbour-2); border-color:var(--harbour-2); color:#fff; }
+.fin-card .btn:hover{ background:var(--harbour); border-color:var(--harbour); color:#fff; text-decoration:none; }
+.fin-card .fin-also{ font-size:14px; color:var(--ink-2); margin:0; }
+.fin-more{ font-size:15px; color:var(--ink-2); }
+.fin-more a{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+</style>
 </head>
 <body data-depth="0">
 <!-- Google Tag Manager (noscript) -->
@@ -255,31 +267,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="stack">
         <p class="eyebrow">Finance by what you need</p>
         <h2 class="h2">What finance are you looking for in Perth?</h2>
-        <p class="answer-first max-820">We arrange five kinds of commercial finance for Perth businesses and investors. A Welshpool warehouse, a Bibra Lake excavator and an Osborne Park super fund refinance each need a different lender.</p>
+        <p class="answer-first max-820">We arrange five kinds of commercial finance for Perth businesses and investors, and a Welshpool warehouse, a Bibra Lake excavator and an Osborne Park super fund refinance each need a different lender.</p>
       </div>
       <div class="grid-3">
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Commercial loans in Perth</h3>
-          <p class="body-sm">Most Perth commercial loans are secured against the property. Low industrial vacancy pushes prices up, so in our Welshpool example the deposit and duty needed careful planning: a mainstream bank owner-occupier loan at 65% LVR (loan-to-value ratio), with duty paid from the company's cash. See <a href="commercial-property-finance">commercial property loans</a>.</p>
+          <p class="fin-lead">Secured against the property you're buying or own.</p>
+          <ul><li>Low industrial vacancy pushes prices up</li><li>Welshpool example: 65% LVR (loan-to-value ratio), mainstream bank</li><li>Duty paid from the company's cash</li></ul>
+          <a class="btn btn-secondary" href="commercial-property-finance">Property loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Business loans in Perth</h3>
-          <p class="body-sm">A business loan funds the business rather than a building: working capital, buying a business or consolidating debt. Lenders want two years of financials and ask what security sits behind the loan. Without property, limits are smaller and rates higher. See <a href="business-finance">business loans and finance</a>.</p>
+          <p class="fin-lead">Funds the business rather than a building.</p>
+          <ul><li>Working capital, buying a business, consolidating debt</li><li>Lenders want two years of financials</li><li>No property security means a smaller limit and higher rate</li></ul>
+          <a class="btn btn-secondary" href="business-finance">Business loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Construction loans in Perth</h3>
-          <p class="body-sm">Construction finance is paid out in stages, each checked by a quantity surveyor (a building cost specialist). It suits an owner building a workshop south of the river or a small industrial strata project. Buying the site first? That's a <a href="development-land-finance">development site loan</a>. For the build, see <a href="construction-finance">commercial construction loans</a>.</p>
+          <p class="fin-lead">Paid out in stages as the build goes up.</p>
+          <ul><li>Each stage checked by a quantity surveyor (a building cost specialist)</li><li>Suits an owner building a workshop south of the river</li><li>Or a small industrial strata project</li></ul>
+          <p class="fin-also">Buying the site first? See <a href="development-land-finance">development site loans</a>.</p>
+          <a class="btn btn-secondary" href="construction-finance">Construction loans →</a>
         </article>
-        <article class="card stack">
+        <article class="card fin-card">
           <h3 class="h3">Truck and equipment finance in Perth</h3>
-          <p class="body-sm">Our Bibra Lake example funds two excavators for a Kwinana-area job with a chattel mortgage (a loan secured by the equipment) and a balloon, through a non-bank lender. The business was only 18 months old, but its contract income carried the deal. See <a href="asset-equipment-finance">asset finance and equipment finance</a>.</p>
+          <p class="fin-lead">Secured against the asset, not your property.</p>
+          <ul><li>Bibra Lake example: two excavators for a Kwinana job</li><li>Chattel mortgage with a balloon, non-bank lender</li><li>Business only 18 months old, carried by contract income</li></ul>
+          <a class="btn btn-secondary" href="asset-equipment-finance">Equipment finance →</a>
         </article>
-        <article class="card stack">
-          <h3 class="h3">Refinancing a commercial loan in Perth</h3>
-          <p class="body-sm">In our Osborne Park example a dentist's super fund refinances its office at 60% LVR with a specialist lender, with the lease to the practice at market rent. For any refinance, start well before the facility expires. See <a href="commercial-refinance">commercial property loan refinance</a>.</p>
+        <article class="card fin-card">
+          <h3 class="h3">Refinancing in Perth</h3>
+          <p class="fin-lead">Moves your loan to a lender that suits the deal now.</p>
+          <ul><li>Osborne Park example: super fund office at 60% LVR</li><li>Lease to the practice at market rent</li><li>Start well before the facility expires</li></ul>
+          <a class="btn btn-secondary" href="commercial-refinance">Refinance options →</a>
         </article>
       </div>
-      <p class="body max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
+      <p class="fin-more max-820">Buying a particular kind of property? Lenders treat each one differently: see <a href="office-finance">office loans</a>, <a href="warehouse-finance">warehouse and industrial property loans</a>, <a href="factory-workshop-finance">factory loans</a>, <a href="medical-suite-finance">medical and dental suite finance</a>, <a href="retail-shop-finance">retail shop loans</a>, <a href="mixed-use-property-finance">mixed-use property loans</a>, <a href="childcare-centre-finance">childcare centre loans</a> and <a href="franchise-business-finance">franchise finance</a>. For trucks, excavators and other machinery, see <a href="truck-machinery-finance">truck finance</a>.</p>
     </div>
   </section>
 
