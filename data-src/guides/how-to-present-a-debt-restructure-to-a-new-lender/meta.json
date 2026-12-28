@@ -1,0 +1,65 @@
+{
+  "title": "How to present a debt restructure to a new lender",
+  "description": "What to put in front of a new lender: a one-page summary, a debt schedule template, how to explain what went wrong, and a worked cash flow example.",
+  "seo_title": "How to present a debt restructure to a lender | Lambton Capital",
+  "published": "2026-12-29",
+  "updated": "2026-12-29",
+  "updated_human": "29 December 2026",
+  "keywords": [
+    "debt restructure proposal",
+    "present debt restructure to new lender",
+    "debt schedule template",
+    "business debt refinance",
+    "Australia"
+  ],
+  "related_from": [
+    "commercial-debt-restructure.html",
+    "loans-to-pay-ato-debt.html"
+  ],
+  "faq": [
+    {
+      "q": "What should a debt restructure proposal include?",
+      "a": "A one-page summary, a schedule of every debt, a short account of what went wrong and what's changed, and a 12-month cash flow forecast that includes the new loan. Attach two years of financials, bank and loan statements and your ATO statement of account."
+    },
+    {
+      "q": "Should I tell a new lender about missed repayments or ATO debt?",
+      "a": "Yes, on the first page. NAB's application form asks about repayment difficulties in the past two years and wants an ATO statement of account, so it will come out. It reads better from you, with dates and what you've done about it."
+    },
+    {
+      "q": "Is a debt restructure the same as small business restructuring?",
+      "a": "No. A debt restructure with a new lender pays out your old debts in full from a new loan. Small business restructuring is a formal insolvency process for companies with total liabilities of no more than $1 million, run with a registered liquidator, where creditors vote on a plan."
+    },
+    {
+      "q": "Can I present a debt restructure without a broker?",
+      "a": "Yes. If your records are up to date and one or two lenders suit the deal, you and your accountant can do it. A broker is more useful when there are several companies or trusts, past credit problems or tax debt involved."
+    }
+  ],
+  "card_image": {
+    "base": "how-broker-meeting-wide",
+    "variants": [
+      800
+    ],
+    "width": 1200,
+    "height": 800,
+    "alt": "Two men going over figures on a laptop"
+  },
+  "photo_sections": [
+    {
+      "id": "what-went-wrong",
+      "image": "business-owner-workshop-machinery",
+      "alt": "Business owner beside machinery in a workshop",
+      "width": 1400,
+      "height": 933
+    }
+  ],
+  "hero_image": {
+    "base": "bg/industrial-estate-warehouses",
+    "variants": [
+      800,
+      1600
+    ],
+    "width": 1600,
+    "height": 1066,
+    "alt": "Row of warehouses on an industrial estate"
+  }
+}

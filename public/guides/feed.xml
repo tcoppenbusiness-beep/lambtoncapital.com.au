@@ -5,9 +5,18 @@
   <link rel="self" type="application/atom+xml" href="https://lambtoncapital.com.au/guides/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://lambtoncapital.com.au/guides/"/>
   <id>https://lambtoncapital.com.au/guides/</id>
-  <updated>2026-12-16T09:00:00+11:00</updated>
+  <updated>2026-12-29T09:00:00+11:00</updated>
   <author><name>Thomas Coppen</name><uri>https://lambtoncapital.com.au/about</uri></author>
   <rights>Lambton Capital Pty Ltd</rights>
+  <entry>
+    <title>How to present a debt restructure to a new lender</title>
+    <link rel="alternate" type="text/html" href="https://lambtoncapital.com.au/guides/how-to-present-a-debt-restructure-to-a-new-lender"/>
+    <id>https://lambtoncapital.com.au/guides/how-to-present-a-debt-restructure-to-a-new-lender</id>
+    <published>2026-12-29T09:00:00+11:00</published>
+    <updated>2026-12-29T09:00:00+11:00</updated>
+    <category term="Guide"/>
+    <summary>What to put in front of a new lender: a one-page summary, a debt schedule template, how to explain what went wrong, and a worked cash flow example.</summary>
+  </entry>
   <entry>
     <title>Commercial loan interest rates explained</title>
     <link rel="alternate" type="text/html" href="https://lambtoncapital.com.au/guides/commercial-loan-interest-rates-explained"/>

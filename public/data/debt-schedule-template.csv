@@ -1,0 +1,11 @@
+Lender,Type of debt,Name of borrower,Limit ($),Balance owing ($),Interest rate (% a year),Monthly repayment ($),Principal and interest or interest only,End date,Security held,Repayments missed in last 24 months,Payout figure ($),Break costs and discharge fees ($),Pay out from new loan? (Yes/No)
+,First mortgage,,,,,,,,,,,,
+,Second mortgage,,,,,,,,,,,,
+,Equipment finance,,,,,,,,,,,,
+,Short-term business loan,,,,,,,,,,,,
+,Overdraft or line of credit,,,,,,,,,,,,
+,Business credit cards,,,,,,,,,,,,
+,Trade or invoice finance,,,,,,,,,,,,
+,ATO debt or payment plan,,,,,,,,,,,,
+,Loans from directors or family,,,,,,,,,,,,
+,Other,,,,,,,,,,,,
