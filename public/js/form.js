@@ -216,7 +216,7 @@
 
   var CONTACT_FIELDS = [
     textField("fullName", "Full name", "So we know who we're speaking with.", { required: true }),
-    textField("mobile", "Mobile", "We'll call to confirm details before doing anything else.", { required: true, placeholder: "04xx xxx xxx" }),
+    textField("mobile", "Phone (mobile or landline)", "We'll call to confirm details before doing anything else.", { required: true, placeholder: "04xx xxx xxx or 02 xxxx xxxx" }),
     textField("email", "Email", "For your written summary and lender documents.", { required: true, placeholder: "name@example.com" }),
     textField("businessName", "Business name (optional)", "Only relevant if the finance is for a business or entity.", { required: false }),
     tilesField("bestTime", "Best time to call", "So we don't chase you at a bad time.", ["Morning","Midday","Afternoon","After 5pm"]),
@@ -496,14 +496,18 @@
     }
   }
 
+  /* Mobiles (04), landlines with area code (02, 03, 07, 08), either with +61, plus 13, 1300 and 1800 numbers. */
+  function isAustralianPhone(value){
+    var n = value.replace(/[\s().\-\u2010-\u2015]/g, "").replace(/^(\+|0011)?61(?=0?[23478]\d{8}$)0?/, "0");
+    return /^0[23478]\d{8}$/.test(n) || /^1[38]00\d{6}$/.test(n) || /^13\d{4}$/.test(n);
+  }
+
   function validateSimpleField(f, value){
     var errEl = document.getElementById("err-" + f.id);
     if (!errEl) return true;
     if (f.required && !value.trim()){ errEl.textContent = "This field is required."; return false; }
     if (f.id === "mobile" && value.trim()){
-      var digits = value.replace(/\s+/g, "");
-      var ok = /^04\d{8}$/.test(digits) || /^\+614\d{8}$/.test(digits);
-      if (!ok){ errEl.textContent = "Enter a valid Australian mobile, e.g. 04xx xxx xxx."; return false; }
+      if (!isAustralianPhone(value)){ errEl.textContent = "Enter an Australian mobile or landline with its area code, e.g. 04xx xxx xxx or 02 xxxx xxxx."; return false; }
     }
     if (f.id === "email" && value.trim()){
       var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
