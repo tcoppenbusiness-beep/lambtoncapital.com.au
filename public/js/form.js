@@ -431,6 +431,7 @@
         group.appendChild(btn);
       });
       wrap.appendChild(group);
+      wrap.appendChild(errorLine(f.id, true));
     } else if (f.type === "select"){
       wrap.appendChild(el("label", { class: "field-label", for: "f-" + f.id, text: f.label }));
       var sel = el("select", { id: "f-" + f.id });
@@ -442,6 +443,7 @@
       });
       sel.addEventListener("change", function(){ state.answers[f.id] = sel.value; safeSessionSet(); clearFieldError(f.id); });
       wrap.appendChild(sel);
+      wrap.appendChild(errorLine(f.id, true));
     } else if (f.type === "text"){
       wrap.appendChild(el("label", { class: "field-label", for: "f-" + f.id, text: f.label }));
       var inp = el("input", { type: "text", id: "f-" + f.id, placeholder: f.placeholder || "" });
@@ -468,9 +470,30 @@
     return wrap;
   }
 
-  function clearFieldError(id){
+  /* Error line under a question. "quiet" lines take no space until there is a message. */
+  function errorLine(id, quiet){
+    return el("p", { class: "field-err" + (quiet ? " field-err--quiet" : ""), id: "err-" + id });
+  }
+
+  function setFieldError(id, message){
     var e = document.getElementById("err-" + id);
-    if (e) e.textContent = "";
+    if (e) e.textContent = message;
+  }
+
+  function clearFieldError(id){ setFieldError(id, ""); }
+
+  /* Take the visitor to the first question that still needs an answer. */
+  function focusFirstError(){
+    var errs = document.querySelectorAll("#formSteps .field-err");
+    for (var i = 0; i < errs.length; i++){
+      if (!errs[i].textContent) continue;
+      var id = errs[i].id.replace(/^err-/, "");
+      var target = document.getElementById("f-" + id) || document.querySelector("#q-" + id + " .tile");
+      if (!target) return;
+      target.focus({ preventScroll: true });
+      (document.getElementById("q-" + id) || target).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
   }
 
   function validateSimpleField(f, value){
@@ -514,14 +537,18 @@
       if (f.type === "tiles" && f.required !== false){
         var current = state.answers[f.id];
         var has = f.multi ? (Array.isArray(current) && current.length > 0) : !!current;
-        if (!has) valid = false;
+        if (has) clearFieldError(f.id);
+        else { setFieldError(f.id, f.multi ? "Choose at least one option to continue." : "Choose an option to continue."); valid = false; }
       }
-      if (f.type === "select" && f.required){ if (!state.answers[f.id]) valid = false; }
+      if (f.type === "select" && f.required){
+        if (state.answers[f.id]) clearFieldError(f.id);
+        else { setFieldError(f.id, "Choose an option to continue."); valid = false; }
+      }
     });
     if (isContact){
-      var errEl = document.getElementById("err-consent");
-      if (!state.answers.consent){ if (errEl) errEl.textContent = "Please tick this box to continue."; valid = false; }
+      if (!state.answers.consent){ setFieldError("consent", "Please tick this box to continue."); valid = false; }
     }
+    if (!valid) focusFirstError();
     return valid;
   }
 
