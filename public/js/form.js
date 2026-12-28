@@ -77,7 +77,7 @@
   }
   function textField(id, label, why, opts){
     opts = opts || {};
-    return { id: id, type: "text", label: label, why: why, required: !!opts.required, placeholder: opts.placeholder || "" };
+    return { id: id, type: "text", label: label, why: why, required: !!opts.required, placeholder: opts.placeholder || "", inputType: opts.inputType || "text", autocomplete: opts.autocomplete || "", inputmode: opts.inputmode || "" };
   }
   function dateField(id, label, why){
     return { id: id, type: "date", label: label, why: why, required: false };
@@ -105,7 +105,7 @@
           tilesField("stage", "Where are you at?", "Timing tells us how urgently to move.", ["Researching","Found a property","Offer made","Contract exchanged"])
         ],
           conditional: [
-            { showIf: { field: "stage", in: ["Found a property","Offer made","Contract exchanged"] }, field: textField("postcode", "Property postcode", "Helps us match valuers and lenders active in the area.", { required: true, placeholder: "e.g. 2285" }) },
+            { showIf: { field: "stage", in: ["Found a property","Offer made","Contract exchanged"] }, field: textField("postcode", "Property postcode", "Helps us match valuers and lenders active in the area.", { required: true, inputmode: "numeric", placeholder: "e.g. 2285" }) },
             { showIf: { field: "stage", equals: "Researching" }, field: textField("searchArea", "Where are you looking? (optional)", "A suburb, region or city is enough. We can talk options before you've found a property.", { placeholder: "e.g. Newcastle, Western Sydney" }) },
             { showIf: { field: "stage", equals: "Contract exchanged" }, field: dateField("financeDate", "Finance clause date (the contract deadline to get your loan approved)", "We prioritise deals against the finance clause deadline.") } ]
         }
@@ -204,7 +204,7 @@
       steps: [
         { title: "About you", fields: [
           tilesField("profession", "What do you do?", "So we answer in the right language and know what your clients usually need.", ["Accountant","Financial adviser","Commercial agent","Business broker","Buyer's agent","Insurance broker","Developer or builder","Something else"]),
-          textField("firmName", "Firm or business name", "So we know who we're partnering with.", { required: true })
+          textField("firmName", "Firm or business name", "So we know who we're partnering with.", { required: true, autocomplete: "organization" })
         ]},
         { title: "Your referrals", fields: [
           tilesField("referralStage", "Where are you up to?", "Tells us whether to send the agreement first or talk through a live deal.", ["I have a client in mind now","Setting things up for later","Just exploring"]),
@@ -215,10 +215,10 @@
   };
 
   var CONTACT_FIELDS = [
-    textField("fullName", "Full name", "So we know who we're speaking with.", { required: true }),
-    textField("mobile", "Phone (mobile or landline)", "We'll call to confirm details before doing anything else.", { required: true, placeholder: "04xx xxx xxx or 02 xxxx xxxx" }),
-    textField("email", "Email", "For your written summary and lender documents.", { required: true, placeholder: "name@example.com" }),
-    textField("businessName", "Business name (optional)", "Only relevant if the finance is for a business or entity.", { required: false }),
+    textField("fullName", "Full name", "So we know who we're speaking with.", { required: true, autocomplete: "name" }),
+    textField("mobile", "Phone (mobile or landline)", "We'll call to confirm details before doing anything else.", { required: true, placeholder: "04xx xxx xxx or 02 xxxx xxxx", inputType: "tel", autocomplete: "tel" }),
+    textField("email", "Email", "For your written summary and lender documents.", { required: true, placeholder: "name@example.com", inputType: "email", autocomplete: "email" }),
+    textField("businessName", "Business name (optional)", "Only relevant if the finance is for a business or entity.", { required: false, autocomplete: "organization" }),
     tilesField("bestTime", "Best time to call", "So we don't chase you at a bad time.", ["Morning","Midday","Afternoon","After 5pm"]),
     textField("notes", "Anything we should know?", "Optional: anything unusual about the deal that helps us prep.", { required: false })
   ];
@@ -446,7 +446,9 @@
       wrap.appendChild(errorLine(f.id, true));
     } else if (f.type === "text"){
       wrap.appendChild(el("label", { class: "field-label", for: "f-" + f.id, text: f.label }));
-      var inp = el("input", { type: "text", id: "f-" + f.id, placeholder: f.placeholder || "" });
+      var inp = el("input", { type: f.inputType || "text", id: "f-" + f.id, placeholder: f.placeholder || "" });
+      if (f.autocomplete) inp.setAttribute("autocomplete", f.autocomplete);
+      if (f.inputmode) inp.setAttribute("inputmode", f.inputmode);
       inp.value = state.answers[f.id] || "";
       inp.addEventListener("input", function(){ state.answers[f.id] = inp.value; safeSessionSet(); });
       inp.addEventListener("blur", function(){ validateSimpleField(f, inp.value); });
