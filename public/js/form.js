@@ -453,7 +453,7 @@
       inp.addEventListener("input", function(){ state.answers[f.id] = inp.value; safeSessionSet(); });
       inp.addEventListener("blur", function(){ validateSimpleField(f, inp.value); });
       wrap.appendChild(inp);
-      wrap.appendChild(el("p", { class: "field-err", id: "err-" + f.id }));
+      wrap.appendChild(errorLine(f.id));
     } else if (f.type === "date"){
       wrap.appendChild(el("label", { class: "field-label", for: "f-" + f.id, text: f.label }));
       var d = el("input", { type: "date", id: "f-" + f.id });
@@ -466,20 +466,29 @@
       ta.value = state.answers[f.id] || "";
       ta.addEventListener("input", function(){ state.answers[f.id] = ta.value; safeSessionSet(); });
       wrap.appendChild(ta);
-      wrap.appendChild(el("p", { class: "field-err", id: "err-" + f.id }));
+      wrap.appendChild(errorLine(f.id));
     }
     if (f.why) wrap.appendChild(el("p", { class: "why-note", text: "Why we ask: " + f.why }));
+    var control = wrap.querySelector(".tile-group, input, select, textarea");
+    if (control && f.type !== "date"){
+      control.setAttribute("aria-describedby", "err-" + f.id);
+      if (f.required) control.setAttribute("aria-required", "true");
+    }
     return wrap;
   }
 
   /* Error line under a question. "quiet" lines take no space until there is a message. */
   function errorLine(id, quiet){
-    return el("p", { class: "field-err" + (quiet ? " field-err--quiet" : ""), id: "err-" + id });
+    return el("p", { class: "field-err" + (quiet ? " field-err--quiet" : ""), id: "err-" + id, "aria-live": "polite" });
   }
 
   function setFieldError(id, message){
     var e = document.getElementById("err-" + id);
     if (e) e.textContent = message;
+    var control = document.getElementById("f-" + id) || document.querySelector("#q-" + id + " .tile-group");
+    if (!control) return;
+    if (message) control.setAttribute("aria-invalid", "true");
+    else control.removeAttribute("aria-invalid");
   }
 
   function clearFieldError(id){ setFieldError(id, ""); }
@@ -507,15 +516,15 @@
   function validateSimpleField(f, value){
     var errEl = document.getElementById("err-" + f.id);
     if (!errEl) return true;
-    if (f.required && !value.trim()){ errEl.textContent = "This field is required."; return false; }
+    if (f.required && !value.trim()){ setFieldError(f.id, "This field is required."); return false; }
     if (f.id === "mobile" && value.trim()){
-      if (!isAustralianPhone(value)){ errEl.textContent = "Enter an Australian mobile or landline with its area code, e.g. 04xx xxx xxx or 02 xxxx xxxx."; return false; }
+      if (!isAustralianPhone(value)){ setFieldError(f.id, "Enter an Australian mobile or landline with its area code, e.g. 04xx xxx xxx or 02 xxxx xxxx."); return false; }
     }
     if (f.id === "email" && value.trim()){
       var okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
-      if (!okEmail){ errEl.textContent = "Enter a valid email address."; return false; }
+      if (!okEmail){ setFieldError(f.id, "Enter a valid email address."); return false; }
     }
-    errEl.textContent = "";
+    clearFieldError(f.id);
     return true;
   }
 
@@ -530,7 +539,9 @@
     checkRow.appendChild(cb);
     checkRow.appendChild(el("label", { for: "f-consent", text: "I agree to be contacted about this enquiry" }));
     stepWrap.appendChild(checkRow);
-    stepWrap.appendChild(el("p", { class: "field-err", id: "err-consent" }));
+    stepWrap.appendChild(errorLine("consent"));
+    cb.setAttribute("aria-describedby", "err-consent");
+    cb.setAttribute("aria-required", "true");
   }
 
   function validateStep(fields, isContact){
@@ -696,7 +707,7 @@
       console.log("[submit:error]", err);
       var errBox = document.getElementById("submitError");
       if (!errBox){
-        errBox = el("p", { id: "submitError", class: "field-err", text: "Something went wrong sending your enquiry. Please try again." });
+        errBox = el("p", { id: "submitError", class: "field-err", role: "alert", text: "Something went wrong sending your enquiry. Please try again." });
         var f = document.getElementById("enquiryForm");
         if (f) f.appendChild(errBox);
       }
