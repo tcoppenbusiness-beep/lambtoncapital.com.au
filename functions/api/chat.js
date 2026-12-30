@@ -1,22 +1,19 @@
 // Website chat assistant. POST /api/chat  { messages: [{ role, content }] }
 // STAGING ONLY: preview deployments answer, production returns 404 until
 // LIVE_ON_PRODUCTION is true here and in public/js/chat.js.
-// Needs the secret ANTHROPIC_API_KEY (Cloudflare Pages > Settings > Variables and Secrets > Preview).
-import { KNOWLEDGE, PATHS } from "../../data-src/chat/knowledge.js";
-import { PROMPT } from "../../data-src/chat/prompt.js";
+// Runs an open model on Cloudflare Workers AI (binding "AI" in wrangler.jsonc, preview only).
+// Free plan: 10,000 neurons a day, then requests fail until 00:00 UTC.
+import { PATHS } from "../../data-src/chat/knowledge.js";
+import { PROMPT, CORE } from "../../data-src/chat/prompt.js";
+import { search, asText } from "../../data-src/chat/search.js";
 
 const LIVE_ON_PRODUCTION = false;
-const MODEL = "claude-sonnet-5-6";
+const MODELS = { gptoss: "@cf/openai/gpt-oss-120b", gemma: "@cf/google/gemma-4-26b-a4b-it" };
+const MODEL = MODELS.gptoss;
 const MAX_USER_TURNS = 15;
 const MAX_USER_CHARS = 800;
 const MAX_REPLY_CHARS = 3000;
 const PER_IP_10_MIN = 20;
-
-const SYSTEM = [{
-  type: "text",
-  text: PROMPT + "\n\nSITE PAGES\n" + KNOWLEDGE,
-  cache_control: { type: "ephemeral" },
-}];
 
 const FALLBACK = "I can't answer that one here, because it depends on your deal and on each lender's rules. Thomas can look at it properly if you leave your details.";
 // Statements about approval that must never reach a visitor, even if the model slips.
@@ -55,7 +52,22 @@ export function clean(text) {
   return { reply: t, contact };
 }
 
-// Per-instance only, so it slows abuse rather than stopping it. The prepaid credit on the API account is the hard cap.
+// Every % and $ figure in a reply must come from the site text, the visitor, or our published fee maths.
+export function strayFigure(reply, source) {
+  const nums = (t, re) => [...t.matchAll(re)].map((m) => parseFloat(m[1].replace(/,/g, "")) * (({ k: 1e3, m: 1e6, million: 1e6 })[(m[2] || "").toLowerCase()] || 1));
+  const PCT = /(\d+(?:\.\d+)?)\s?(?:%|per cent|(?=\s?(?:–|-|to)\s?\d+(?:\.\d+)?\s?%))/g;
+  const USD = /\$\s?([\d,]+(?:\.\d+)?)\s?(k|m|million)?\b/gi;
+  const okPct = new Set(nums(source, PCT));
+  for (const n of [...okPct]) okPct.add(100 - n); // deposit is the rest of the LVR
+  const amounts = nums(source, USD), okUsd = new Set(amounts);
+  for (const n of amounts) for (const r of [0.0125, 0.0175]) okUsd.add(Math.round(n * r));
+  const badPct = nums(reply, PCT).find((n) => !okPct.has(n));
+  if (badPct !== undefined) return badPct + "%";
+  const badUsd = nums(reply, USD).find((n) => !okUsd.has(Math.round(n)));
+  return badUsd === undefined ? null : "$" + badUsd;
+}
+
+// Per-instance only, so it slows abuse rather than stopping it. The free daily allowance is the hard cap.
 const hits = new Map();
 function tooMany(ip) {
   const now = Date.now();
@@ -90,31 +102,27 @@ export async function onRequest({ request, env }) {
   let messages = null;
   try { messages = validate(JSON.parse(raw)); } catch { /* handled below */ }
   if (!messages) return json(400, { error: "bad_request" });
-  if (!env.ANTHROPIC_API_KEY) return json(503, { error: "not_configured" });
+  if (!env.AI) return json(503, { error: "not_configured" });
 
+  const asked = messages.filter((m) => m.role === "user").map((m) => m.content);
+  const context = CORE + "\n\nSITE SECTIONS\n" + asText(search(asked));
   try {
-    const res = await fetch((env.ANTHROPIC_BASE_URL || "https://api.anthropic.com") + "/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({
-        model: MODEL, max_tokens: 2000, output_config: { effort: "low" }, system: SYSTEM, messages,
-      }),
-      signal: AbortSignal.timeout(45000),
+    const wanted = MODELS[JSON.parse(raw).model]; // staging comparison only
+    const data = await env.AI.run(wanted || MODEL, {
+      messages: [{ role: "system", content: PROMPT + "\n\n" + context }, ...messages.slice(-7)],
+      max_tokens: 1500, max_completion_tokens: 1500, temperature: 0.2, reasoning_effort: "low",
     });
-    if (!res.ok) {
-      // Status and error type only: message text is never logged.
-      const err = await res.json().catch(() => ({}));
-      console.log("chat upstream", res.status, err?.error?.type);
-      return json(502, { error: "upstream" });
-    }
-    const data = await res.json();
-    const text = (data.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
-    if (data.stop_reason === "refusal" || !text) return json(200, { reply: FALLBACK, contact: true });
-    const { reply, contact, blocked } = clean(text);
-    if (blocked) console.log("chat reply blocked by wording check");
+    const choice = data?.choices?.[0]?.message?.content ?? data?.response ?? "";
+    const text = typeof choice === "string" ? choice : "";
+    if (!text) { console.log("chat empty reply"); return json(200, { reply: FALLBACK, contact: true }); }
+    let { reply, contact, blocked } = clean(text);
+    const stray = strayFigure(reply, context + "\n" + messages.map((m) => m.content).join("\n"));
+    if (stray) { reply = FALLBACK; contact = true; }
+    if (blocked || stray) console.log("chat reply replaced:", blocked ? "wording" : "figure " + stray);
     return json(200, { reply, contact });
   } catch (e) {
-    console.log("chat error", e.name);
-    return json(502, { error: "upstream" });
+    const limit = /neuron|3036|4006|daily|quota/i.test(String(e.message));
+    console.log("chat error", e.name, String(e.message).slice(0, 200));
+    return limit ? json(429, { error: "daily_limit" }) : json(502, { error: "upstream" });
   }
 }

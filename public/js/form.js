@@ -1217,7 +1217,7 @@
   if (/\.lambtoncapital-com-au\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(window.location.hostname)){
     window.LC_CHAT = { endpoint: FORM_ENDPOINT, key: FORM_ACCESS_KEY, track: track };
     var chatScript = document.createElement("script");
-    chatScript.src = "/js/chat.js?v=20261230a"; chatScript.defer = true;
+    chatScript.src = "/js/chat.js?v=20261230b"; chatScript.defer = true;
     document.body.appendChild(chatScript);
   }
 })();

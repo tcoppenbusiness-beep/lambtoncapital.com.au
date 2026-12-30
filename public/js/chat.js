@@ -144,7 +144,8 @@
       })
       .catch(function(e){
         wait.remove();
-        var note = e.message === "not_configured" ? "The assistant isn't connected yet (the API key hasn't been added)." :
+        var note = e.message === "not_configured" ? "The assistant isn't connected yet." :
+          e.message === "daily_limit" ? "I've answered all the questions I can today. Leave your details and we'll reply by email." :
           e.message === "busy" ? "That's a lot of questions in a short time. Try again in a few minutes, or leave your details." :
           "I couldn't get an answer just then. Try again, or leave your details and we'll reply by email.";
         show(bubble("assistant", note)); input.value = text;
