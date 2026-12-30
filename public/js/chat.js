@@ -1,12 +1,12 @@
 /* Lambton Capital website chat. Loaded by form.js.
-   STAGING ONLY until LIVE_ON_PRODUCTION is true here and in functions/api/chat.js. */
+   Live since 30 Dec 2026. To switch it off, set LIVE_ON_PRODUCTION to false here and in functions/api/chat.js. */
 (function(){
   "use strict";
-  var LIVE_ON_PRODUCTION = false;
+  var LIVE_ON_PRODUCTION = true;
   var host = location.hostname;
   var staging = host === "localhost" || host === "127.0.0.1" || /\.lambtoncapital-com-au\.pages\.dev$/.test(host);
   var cfg = window.LC_CHAT;
-  if (!cfg || !(staging || LIVE_ON_PRODUCTION) || document.getElementById("lcChat")) return;
+  if (!cfg || !(staging || (LIVE_ON_PRODUCTION && host === "lambtoncapital.com.au")) || document.getElementById("lcChat")) return;
 
   var KEY = "lc_chat_v1", MAX_TURNS = 15;
   var HELLO = "Hi, I'm Lambton Capital's AI assistant. Ask me about our fees, how we work or the types of commercial finance we cover. I can't assess your deal or quote rates, but I can pass your details to Thomas, our founder.";
@@ -200,8 +200,7 @@
         consent: "Yes", page_path: location.pathname, utm_source: q.get("utm_source") || "", utm_campaign: q.get("utm_campaign") || "", gclid: q.get("gclid") || "",
         timestamp: new Date().toISOString(),
         chat: msgs.length ? msgs.map(function(m){ return (m.role === "user" ? "VISITOR: " : "ASSISTANT: ") + m.content; }).join("\n\n") : "No questions asked before the form"
-      }) }).then(function(r){
-        if (!r.ok) throw new Error("send");
+      }) }).then(function(r){ return r.json().then(function(d){ if (!r.ok || d.success === false) throw new Error("send"); }); }).then(function(){
         sent = true; save(); form.remove();
         cfg.track("generate_lead", { form_name: "chat", page_path: location.pathname });
         show(bubble("assistant", urgent ? "Thanks, your details are with Thomas. We'll call you back the same business day if this reached us before 3pm Sydney time, or the next business morning if it came in later. Our lender panel is still being confirmed, so on that call we'll tell you plainly whether we can act in time." : "Thanks, your details are with Thomas. You'll get a written reply within two business days. Our lender panel is still being confirmed, and early enquiries are contacted first."));

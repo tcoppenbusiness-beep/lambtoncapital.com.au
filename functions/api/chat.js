@@ -1,13 +1,13 @@
 // Website chat assistant. POST /api/chat  { messages: [{ role, content }] }
-// STAGING ONLY: preview deployments answer, production returns 404 until
-// LIVE_ON_PRODUCTION is true here and in public/js/chat.js.
-// Runs an open model on Cloudflare Workers AI (binding "AI" in wrangler.jsonc, preview only).
+// Live since 30 Dec 2026. To switch it off on the live site, set LIVE_ON_PRODUCTION
+// to false here and in public/js/chat.js.
+// Runs an open model on Cloudflare Workers AI (binding "AI" in wrangler.jsonc).
 // Free plan: 10,000 neurons a day, then requests fail until 00:00 UTC.
 import { PATHS } from "../../data-src/chat/knowledge.js";
 import { PROMPT, CORE, REMINDER } from "../../data-src/chat/prompt.js";
 import { search, asText } from "../../data-src/chat/search.js";
 
-const LIVE_ON_PRODUCTION = false;
+const LIVE_ON_PRODUCTION = true;
 const MODEL = "@cf/openai/gpt-oss-120b"; // Gemma 4 26B tried 30 Dec 2026: 32 seconds and no answer
 const MAX_USER_TURNS = 15;
 const MAX_USER_CHARS = 800;
@@ -40,7 +40,7 @@ export function redact(s) {
 
 export function clean(text) {
   let contact = /\[\[CONTACT\]\]|leave your (?:contact )?(?:details|info)/i.test(text);
-  let t = text.replace(/\[\[CONTACT\]\]/g, "").replace(/[\u202f\u00a0\u2009]/g, " ").replace(/[\u2010\u2011]/g, "-").replace(/(\d)\s*[–-]\s*(?=\d)/g, "$1 to ").replace(/\s+[—–]\s+|—/g, ", ").replace(/(\d) %/g, "$1%").replace(/\*\*/g, "").trim();
+  let t = text.replace(/\[\[CONTACT\]\]/g, "").replace(/[\u202f\u00a0\u2009]/g, " ").replace(/[\u2010\u2011]/g, "-").replace(/(\d%?)\s*[–-]\s*(?=\d)/g, "$1 to ").replace(/\s+[—–]\s+|—/g, ", ").replace(/(\d) %/g, "$1%").replace(/\*\*/g, "").trim();
   t = t.replace(/\[([^\]]+)\]\(([^)]*)\)/g, (m, label, href) => {
     const path = href.replace(/^https:\/\/lambtoncapital\.com\.au/, "") || "/";
     return PATHS.includes(path.split("#")[0]) ? `[${label}](${path})` : label;
@@ -114,8 +114,10 @@ export async function onRequest({ request, env }) {
     const text = typeof choice === "string" ? choice : "";
     if (!text) { console.log("chat empty reply"); return json(200, { reply: FALLBACK, contact: true }); }
     let { reply, contact, blocked } = clean(text);
-    // Don't push the form on a first general question ("What do you charge?").
-    if (!blocked && asked.length === 1 && !/\b(i|i'm|i've|my|me|we|we're|call|contact|speak|someone)\b/i.test(asked[0])) contact = false;
+    // Open the form only when they describe their own situation, ask for a person, or we couldn't answer.
+    const personal = /\b(i'm|i’m|i've|i’ve|i want|i need|i have|my|our|we're|we've|we want|we need|call|contact|speak|someone|refer)\b/i.test(asked[asked.length - 1]);
+    const unanswered = /\b(can't|can’t|cannot|don't have|don’t have|isn't something|not able)\b/i.test(reply);
+    if (!blocked && !personal && !unanswered) contact = false;
     const stray = strayFigure(reply, context + "\n" + messages.map((m) => m.content).join("\n"));
     if (stray) { reply = FALLBACK; contact = true; }
     if (blocked || stray) console.log("chat reply replaced:", blocked ? "wording" : "figure " + stray);
