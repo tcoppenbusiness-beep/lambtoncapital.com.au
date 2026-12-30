@@ -4,12 +4,11 @@
 // Runs an open model on Cloudflare Workers AI (binding "AI" in wrangler.jsonc, preview only).
 // Free plan: 10,000 neurons a day, then requests fail until 00:00 UTC.
 import { PATHS } from "../../data-src/chat/knowledge.js";
-import { PROMPT, CORE } from "../../data-src/chat/prompt.js";
+import { PROMPT, CORE, REMINDER } from "../../data-src/chat/prompt.js";
 import { search, asText } from "../../data-src/chat/search.js";
 
 const LIVE_ON_PRODUCTION = false;
-const MODELS = { gptoss: "@cf/openai/gpt-oss-120b", gemma: "@cf/google/gemma-4-26b-a4b-it" };
-const MODEL = MODELS.gptoss;
+const MODEL = "@cf/openai/gpt-oss-120b"; // Gemma 4 26B tried 30 Dec 2026: 32 seconds and no answer
 const MAX_USER_TURNS = 15;
 const MAX_USER_CHARS = 800;
 const MAX_REPLY_CHARS = 3000;
@@ -40,8 +39,8 @@ export function redact(s) {
 }
 
 export function clean(text) {
-  let contact = /\[\[CONTACT\]\]/.test(text);
-  let t = text.replace(/\[\[CONTACT\]\]/g, "").replace(/\s*—\s*/g, ", ").replace(/\*\*/g, "").trim();
+  let contact = /\[\[CONTACT\]\]|leave your (?:contact )?(?:details|info)/i.test(text);
+  let t = text.replace(/\[\[CONTACT\]\]/g, "").replace(/[\u202f\u00a0\u2009]/g, " ").replace(/[\u2010\u2011]/g, "-").replace(/(\d)\s*[–-]\s*(?=\d)/g, "$1 to ").replace(/\s+[—–]\s+|—/g, ", ").replace(/(\d) %/g, "$1%").replace(/\*\*/g, "").trim();
   t = t.replace(/\[([^\]]+)\]\(([^)]*)\)/g, (m, label, href) => {
     const path = href.replace(/^https:\/\/lambtoncapital\.com\.au/, "") || "/";
     return PATHS.includes(path.split("#")[0]) ? `[${label}](${path})` : label;
@@ -107,15 +106,16 @@ export async function onRequest({ request, env }) {
   const asked = messages.filter((m) => m.role === "user").map((m) => m.content);
   const context = CORE + "\n\nSITE SECTIONS\n" + asText(search(asked));
   try {
-    const wanted = MODELS[JSON.parse(raw).model]; // staging comparison only
-    const data = await env.AI.run(wanted || MODEL, {
-      messages: [{ role: "system", content: PROMPT + "\n\n" + context }, ...messages.slice(-7)],
-      max_tokens: 1500, max_completion_tokens: 1500, temperature: 0.2, reasoning_effort: "low",
+    const data = await env.AI.run(MODEL, {
+      messages: [{ role: "system", content: PROMPT + "\n\n" + context + "\n\n" + REMINDER }, ...messages.slice(-7)],
+      max_tokens: 1200, max_completion_tokens: 1200, temperature: 0.2, reasoning_effort: "low",
     });
     const choice = data?.choices?.[0]?.message?.content ?? data?.response ?? "";
     const text = typeof choice === "string" ? choice : "";
     if (!text) { console.log("chat empty reply"); return json(200, { reply: FALLBACK, contact: true }); }
     let { reply, contact, blocked } = clean(text);
+    // Don't push the form on a first general question ("What do you charge?").
+    if (!blocked && asked.length === 1 && !/\b(i|i'm|i've|my|me|we|we're|call|contact|speak|someone)\b/i.test(asked[0])) contact = false;
     const stray = strayFigure(reply, context + "\n" + messages.map((m) => m.content).join("\n"));
     if (stray) { reply = FALLBACK; contact = true; }
     if (blocked || stray) console.log("chat reply replaced:", blocked ? "wording" : "figure " + stray);
