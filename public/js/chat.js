@@ -9,7 +9,7 @@
   if (!cfg || !(staging || (LIVE_ON_PRODUCTION && host === "lambtoncapital.com.au")) || document.getElementById("lcChat")) return;
 
   var KEY = "lc_chat_v1", MAX_TURNS = 15;
-  var HELLO = "Hi, I'm Lambton Capital's AI assistant. Ask me about our fees, how we work or the types of commercial finance we cover. I can't assess your deal or quote rates, but I can pass your details to Thomas, our founder.";
+  var HELLO = "Hi, I'm Lambton Capital's AI assistant. Ask me about our fees, how we work or the types of commercial finance we cover. I can't assess your deal or quote rates, but I can pass your details on to our team.";
   var STARTERS = ["What do you charge?", "What types of finance do you cover?", "How does the process work?", "Can someone contact me?"];
   var msgs = [], busy = false, sent = false, panel, log, input, sendBtn, launch;
 
@@ -128,7 +128,7 @@
     var chips = log.querySelector(".lcc-chips"); if (chips) chips.remove();
     input.value = "";
     if (msgs.length >= MAX_TURNS * 2){
-      show(bubble("assistant", "That's as far as I can go in one chat. Leave your details and Thomas will pick it up from here.")); contactForm(false); return;
+      show(bubble("assistant", "That's as far as I can go in one chat. Leave your details and our team will pick it up from here.")); contactForm(false); return;
     }
     bubble("user", text); busy = true; sendBtn.disabled = true;
     var wait = el("div", { class: "lcc-msg lcc-assistant lcc-wait", text: "Checking…" });
@@ -203,7 +203,7 @@
       }) }).then(function(r){ return r.json().then(function(d){ if (!r.ok || d.success === false) throw new Error("send"); }); }).then(function(){
         sent = true; save(); form.remove();
         cfg.track("generate_lead", { form_name: "chat", page_path: location.pathname });
-        show(bubble("assistant", urgent ? "Thanks, your details are with Thomas. We'll call you back the same business day if this reached us before 3pm Sydney time, or the next business morning if it came in later. Our lender panel is still being confirmed, so on that call we'll tell you plainly whether we can act in time." : "Thanks, your details are with Thomas. You'll get a written reply within two business days. Our lender panel is still being confirmed, and early enquiries are contacted first."));
+        show(bubble("assistant", urgent ? "Thanks, your details are with our team. We'll call you back the same business day if this reached us before 3pm Sydney time, or the next business morning if it came in later. Our lender panel is still being confirmed, so on that call we'll tell you plainly whether we can act in time." : "Thanks, your details are with our team. You'll get a written reply within two business days. Our lender panel is still being confirmed, and early enquiries are contacted first."));
         input.focus();
       }).catch(function(){ btn.disabled = false; btn.textContent = "Send my details"; err.textContent = "That didn't send. Please try again, or use the form on our contact page."; });
     });

@@ -14,7 +14,7 @@ const MAX_USER_CHARS = 800;
 const MAX_REPLY_CHARS = 3000;
 const PER_IP_10_MIN = 20;
 
-const FALLBACK = "I can't answer that one here, because it depends on your deal and on each lender's rules. Thomas can look at it properly if you leave your details.";
+const FALLBACK = "I can't answer that one here, because it depends on your deal and on each lender's rules. Our team can reply properly if you leave your details.";
 // Statements about approval that must never reach a visitor, even if the model slips.
 const BLOCKED = /\b(you(?:'d| would|'ll| will)? (?:definitely |probably |likely |certainly )?(?:qualify|be approved|get approved)|you(?:'re| are) (?:likely to be |already )?(?:pre-?)?approved|we guarantee|guaranteed approval|(?:the )?(?:best|lowest|cheapest) rates?|we(?:'re| are) (?:an? )?(?:independent|impartial|unbiased))\b/i;
 const NEGATED = /\b(can't|cannot|can not|don't|do not|won't|not|never|no|whether|if)\b[^.?!]{0,60}$/i;
